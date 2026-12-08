@@ -20,12 +20,7 @@ services:
       - key: APP_SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: ""
-      - key: FRONTEND_HOST
-        fromService:
-          type: web
-          name: omni-commerce-web
-          property: host
+        value: https://omni-commerce-web.onrender.com
       - key: DATABASE_URL
         fromDatabase:
           name: omni-commerce-db
@@ -35,8 +30,6 @@ services:
   - type: web
     name: omni-commerce-web
     runtime: static
-    plan: free
-    region: oregon
     branch: main
     rootDir: frontend
     buildCommand: npm install && npm run build
@@ -44,9 +37,9 @@ services:
     envVars:
       - key: VITE_API_BASE_URL
         fromService:
-          type: web
           name: omni-commerce-api
-          property: host
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*

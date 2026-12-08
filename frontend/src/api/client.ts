@@ -39,7 +39,7 @@ export function subscribeSlowRequests(listener: SlowRequestListener): () => void
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 45000,
+  timeout: 75000,
   headers: {
     "Content-Type": "application/json",
   },
