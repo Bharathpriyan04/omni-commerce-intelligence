@@ -1,7 +1,7 @@
-# Render Blueprint for OMNI-COMMERCE INTELLIGENCE (Free Tier)
-# Note: Render Free PostgreSQL is limited to 1 GB storage (our DB is ~218 MB)
-# and automatically expires after 30 days. Free Web Services have 512 MB RAM
-# and spin down after 15 minutes of inactivity.
+# Render Blueprint for OMNI-COMMERCE INTELLIGENCE (Free Tier + External Neon PostgreSQL)
+# Note: DATABASE_URL uses `sync: false`, so Render prompts for your Neon PostgreSQL
+# connection string during Blueprint setup without committing credentials to Git.
+# Free Web Services have 512 MB RAM and spin down after 15 minutes of inactivity.
 
 services:
   # 1. Backend FastAPI Web Service (Free Tier)
@@ -22,9 +22,7 @@ services:
       - key: CORS_ORIGINS
         value: https://omni-commerce-web.onrender.com
       - key: DATABASE_URL
-        fromDatabase:
-          name: omni-commerce-db
-          property: connectionString
+        sync: false
 
   # 2. Frontend Vite + React Static Site (Free Tier)
   - type: web
@@ -44,11 +42,3 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
-
-databases:
-  # 3. PostgreSQL Free Instance (1 GB max, expires after 30 days)
-  - name: omni-commerce-db
-    plan: free
-    region: oregon
-    databaseName: omni_commerce_db
-    user: omni_user
