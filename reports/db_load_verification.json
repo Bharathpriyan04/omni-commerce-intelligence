@@ -1,0 +1,130 @@
+{
+  "already_imported": false,
+  "import_batch_id": 1,
+  "import_hash": "4ae80e6d5813ebf3a8fd33e09cdc579f2b8f6e80b5771430f23935d902f56316",
+  "inserted_counts": {
+    "product_categories": 73,
+    "geolocation": 19015,
+    "customers": 99441,
+    "sellers": 3095,
+    "products": 32951,
+    "orders": 99441,
+    "order_items": 112650,
+    "payments": 103886,
+    "reviews": 99224
+  },
+  "raw_files_unchanged": true,
+  "all_counts_match": true,
+  "total_orphan_rows": 0,
+  "reconciliation": [
+    {
+      "table": "product_categories",
+      "processed_csv": "product_categories.csv",
+      "processed_csv_rows": 73,
+      "postgres_rows": 73,
+      "matches": true
+    },
+    {
+      "table": "geolocation",
+      "processed_csv": "geolocation.csv",
+      "processed_csv_rows": 19015,
+      "postgres_rows": 19015,
+      "matches": true
+    },
+    {
+      "table": "customers",
+      "processed_csv": "customers.csv",
+      "processed_csv_rows": 99441,
+      "postgres_rows": 99441,
+      "matches": true
+    },
+    {
+      "table": "sellers",
+      "processed_csv": "sellers.csv",
+      "processed_csv_rows": 3095,
+      "postgres_rows": 3095,
+      "matches": true
+    },
+    {
+      "table": "products",
+      "processed_csv": "products.csv",
+      "processed_csv_rows": 32951,
+      "postgres_rows": 32951,
+      "matches": true
+    },
+    {
+      "table": "orders",
+      "processed_csv": "orders.csv",
+      "processed_csv_rows": 99441,
+      "postgres_rows": 99441,
+      "matches": true
+    },
+    {
+      "table": "order_items",
+      "processed_csv": "order_items.csv",
+      "processed_csv_rows": 112650,
+      "postgres_rows": 112650,
+      "matches": true
+    },
+    {
+      "table": "payments",
+      "processed_csv": "payments.csv",
+      "processed_csv_rows": 103886,
+      "postgres_rows": 103886,
+      "matches": true
+    },
+    {
+      "table": "reviews",
+      "processed_csv": "reviews.csv",
+      "processed_csv_rows": 99224,
+      "postgres_rows": 99224,
+      "matches": true
+    }
+  ],
+  "foreign_key_verification": [
+    {
+      "relationship": "products.product_category_name -> product_categories",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "orders.customer_id -> customers",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "orders.import_batch_id -> data_import_history",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "order_items.order_id -> orders",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "order_items.product_id -> products",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "order_items.seller_id -> sellers",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "payments.order_id -> orders",
+      "orphan_rows": 0
+    },
+    {
+      "relationship": "reviews.order_id -> orders",
+      "orphan_rows": 0
+    }
+  ],
+  "import_history": [
+    {
+      "id": 1,
+      "dataset_source": "Olist Brazilian E-Commerce Public Dataset (Kaggle)",
+      "import_hash": "4ae80e6d5813ebf3a8fd33e09cdc579f2b8f6e80b5771430f23935d902f56316",
+      "imported_at": "2026-12-07T21:03:44.537508+05:30",
+      "status": "completed",
+      "total_raw_records": 1550922,
+      "total_cleaned_records": 569776,
+      "records_removed": 981146
+    }
+  ]
+}

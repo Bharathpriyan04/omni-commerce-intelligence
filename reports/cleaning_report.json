@@ -1,0 +1,285 @@
+{
+  "generated_at_utc": "2026-12-07T15:32:37.660460+00:00",
+  "raw_files_unchanged": true,
+  "raw_files_sha256": {
+    "olist_customers_dataset.csv": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "olist_geolocation_dataset.csv": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+    "olist_order_items_dataset.csv": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "olist_order_payments_dataset.csv": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "olist_order_reviews_dataset.csv": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "olist_orders_dataset.csv": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "olist_products_dataset.csv": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "olist_sellers_dataset.csv": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "product_category_name_translation.csv": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+  },
+  "total_raw_records": 1550922,
+  "total_processed_records": 569776,
+  "net_record_difference": -981146,
+  "row_counts": [
+    {
+      "raw_file": "product_category_name_translation.csv",
+      "processed_file": "product_categories.csv",
+      "raw_rows": 71,
+      "processed_rows": 73,
+      "row_difference": 2,
+      "raw_columns": 2,
+      "processed_columns": 2
+    },
+    {
+      "raw_file": "olist_geolocation_dataset.csv",
+      "processed_file": "geolocation.csv",
+      "raw_rows": 1000163,
+      "processed_rows": 19015,
+      "row_difference": -981148,
+      "raw_columns": 5,
+      "processed_columns": 6
+    },
+    {
+      "raw_file": "olist_customers_dataset.csv",
+      "processed_file": "customers.csv",
+      "raw_rows": 99441,
+      "processed_rows": 99441,
+      "row_difference": 0,
+      "raw_columns": 5,
+      "processed_columns": 5
+    },
+    {
+      "raw_file": "olist_sellers_dataset.csv",
+      "processed_file": "sellers.csv",
+      "raw_rows": 3095,
+      "processed_rows": 3095,
+      "row_difference": 0,
+      "raw_columns": 4,
+      "processed_columns": 4
+    },
+    {
+      "raw_file": "olist_products_dataset.csv",
+      "processed_file": "products.csv",
+      "raw_rows": 32951,
+      "processed_rows": 32951,
+      "row_difference": 0,
+      "raw_columns": 9,
+      "processed_columns": 9
+    },
+    {
+      "raw_file": "olist_orders_dataset.csv",
+      "processed_file": "orders.csv",
+      "raw_rows": 99441,
+      "processed_rows": 99441,
+      "row_difference": 0,
+      "raw_columns": 8,
+      "processed_columns": 8
+    },
+    {
+      "raw_file": "olist_order_items_dataset.csv",
+      "processed_file": "order_items.csv",
+      "raw_rows": 112650,
+      "processed_rows": 112650,
+      "row_difference": 0,
+      "raw_columns": 7,
+      "processed_columns": 7
+    },
+    {
+      "raw_file": "olist_order_payments_dataset.csv",
+      "processed_file": "payments.csv",
+      "raw_rows": 103886,
+      "processed_rows": 103886,
+      "row_difference": 0,
+      "raw_columns": 5,
+      "processed_columns": 5
+    },
+    {
+      "raw_file": "olist_order_reviews_dataset.csv",
+      "processed_file": "reviews.csv",
+      "raw_rows": 99224,
+      "processed_rows": 99224,
+      "row_difference": 0,
+      "raw_columns": 7,
+      "processed_columns": 7
+    }
+  ],
+  "missing_values_comparison": {
+    "product_categories.csv": {
+      "raw_file": "product_category_name_translation.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "geolocation.csv": {
+      "raw_file": "olist_geolocation_dataset.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "customers.csv": {
+      "raw_file": "olist_customers_dataset.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "sellers.csv": {
+      "raw_file": "olist_sellers_dataset.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "products.csv": {
+      "raw_file": "olist_products_dataset.csv",
+      "raw_total_nulls": 2448,
+      "processed_total_nulls": 2448,
+      "raw_nulls_by_column": {
+        "product_category_name": 610,
+        "product_name_lenght": 610,
+        "product_description_lenght": 610,
+        "product_photos_qty": 610,
+        "product_weight_g": 2,
+        "product_length_cm": 2,
+        "product_height_cm": 2,
+        "product_width_cm": 2
+      },
+      "processed_nulls_by_column": {
+        "product_category_name": 610,
+        "product_name_length": 610,
+        "product_description_length": 610,
+        "product_photos_qty": 610,
+        "product_weight_g": 2,
+        "product_length_cm": 2,
+        "product_height_cm": 2,
+        "product_width_cm": 2
+      }
+    },
+    "orders.csv": {
+      "raw_file": "olist_orders_dataset.csv",
+      "raw_total_nulls": 4908,
+      "processed_total_nulls": 4908,
+      "raw_nulls_by_column": {
+        "order_approved_at": 160,
+        "order_delivered_carrier_date": 1783,
+        "order_delivered_customer_date": 2965
+      },
+      "processed_nulls_by_column": {
+        "order_approved_at": 160,
+        "order_delivered_carrier_date": 1783,
+        "order_delivered_customer_date": 2965
+      }
+    },
+    "order_items.csv": {
+      "raw_file": "olist_order_items_dataset.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "payments.csv": {
+      "raw_file": "olist_order_payments_dataset.csv",
+      "raw_total_nulls": 0,
+      "processed_total_nulls": 0,
+      "raw_nulls_by_column": {},
+      "processed_nulls_by_column": {}
+    },
+    "reviews.csv": {
+      "raw_file": "olist_order_reviews_dataset.csv",
+      "raw_total_nulls": 145903,
+      "processed_total_nulls": 145932,
+      "raw_nulls_by_column": {
+        "review_comment_title": 87656,
+        "review_comment_message": 58247
+      },
+      "processed_nulls_by_column": {
+        "review_comment_title": 87658,
+        "review_comment_message": 58274
+      }
+    }
+  },
+  "cleaning_details": {
+    "product_categories.csv": {
+      "raw_rows": 71,
+      "cleaned_rows": 73,
+      "unmapped_categories_resolved": [
+        {
+          "product_category_name": "pc_gamer",
+          "product_category_name_english": "pc_gamer"
+        },
+        {
+          "product_category_name": "portateis_cozinha_e_preparadores_de_alimentos",
+          "product_category_name_english": "kitchen_appliances_and_food_preparers"
+        }
+      ]
+    },
+    "geolocation.csv": {
+      "raw_rows": 1000163,
+      "exact_duplicates_removed": 261831,
+      "out_of_brazil_bbox_rows": 27,
+      "outlier_rows_excluded_before_median": 23,
+      "cleaned_rows": 19015,
+      "strategy": "Removed exact duplicates, excluded out-of-Brazil coordinate outliers where valid points exist, and aggregated to one canonical median-centroid row per zip prefix with sample_count."
+    },
+    "customers.csv": {
+      "raw_rows": 99441,
+      "cleaned_rows": 99441,
+      "pk_duplicates_removed": 0
+    },
+    "sellers.csv": {
+      "raw_rows": 3095,
+      "cleaned_rows": 3095,
+      "pk_duplicates_removed": 0
+    },
+    "products.csv": {
+      "raw_rows": 32951,
+      "cleaned_rows": 32951,
+      "pk_duplicates_removed": 0,
+      "missing_category_preserved_null": 610,
+      "missing_weight_preserved_null": 2,
+      "zero_weight_products_flagged": 4
+    },
+    "orders.csv": {
+      "raw_rows": 99441,
+      "cleaned_rows": 99441,
+      "pk_duplicates_removed": 0,
+      "order_status_distribution": {
+        "delivered": 96478,
+        "shipped": 1107,
+        "canceled": 625,
+        "unavailable": 609,
+        "invoiced": 314,
+        "processing": 301,
+        "created": 5,
+        "approved": 2
+      },
+      "delivered_orders_missing_delivery_date_flagged": 8,
+      "carrier_before_purchase_flagged": 166,
+      "delivered_before_purchase_flagged": 0
+    },
+    "order_items.csv": {
+      "raw_rows": 112650,
+      "cleaned_rows": 112650,
+      "pk_duplicates_removed": 0
+    },
+    "payments.csv": {
+      "raw_rows": 103886,
+      "cleaned_rows": 103886,
+      "pk_duplicates_removed": 0,
+      "not_defined_payment_types_preserved": 3,
+      "zero_value_payments_preserved": 9,
+      "zero_installment_payments_preserved": 2
+    },
+    "reviews.csv": {
+      "raw_rows": 99224,
+      "cleaned_rows": 99224,
+      "duplicate_review_ids_across_orders_preserved": 814,
+      "composite_pk_duplicates_removed": 0
+    }
+  },
+  "business_rules_enforced": [
+    "Preserved all order statuses; revenue metrics must filter out canceled/unavailable orders.",
+    "Aggregated order-level payments before joining order_items/reviews to avoid fan-out double counting.",
+    "Preserved valid missing values (undelivered timestamps, missing product specs, optional review comments) as NULL instead of imputing 0.",
+    "Preserved all 99,224 reviews using composite primary key (review_id, order_id).",
+    "Resolved 2 unmapped categories (pc_gamer, portateis_cozinha_e_preparadores_de_alimentos) in product_categories.",
+    "Deduplicated and outlier-filtered geolocation to 19,015 canonical zip-prefix centroids with sample_count."
+  ]
+}

@@ -1,0 +1,36 @@
+# Environment & secrets (STRICTLY EXCLUDED)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Large raw & processed datasets and local DB dumps
+datasets/raw/*.csv
+datasets/raw/*.zip
+datasets/processed/*.csv
+datasets/processed/*.parquet
+*.sql
+*.dump
+
+# Temporary files, caches, and logs
+*.log
+.DS_Store
+Thumbs.db
+reports/e2e_results.json
+
+# Note: Keep trained_models/*.joblib (total ~3.54 MB) tracked for Render deployment.

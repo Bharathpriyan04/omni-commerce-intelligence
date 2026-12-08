@@ -1,0 +1,206 @@
+{
+  "model_name": "customer_inactivity_risk_classifier",
+  "model_type": "Logistic Regression (Balanced)",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-07T16:45:21.089405+00:00",
+  "window_definition": {
+    "observation_cutoff": "2018-02-28T23:59:59Z",
+    "min_history_first_purchase_before": "2018-01-29T23:59:59Z",
+    "future_prediction_window": "2018-03-01 to 2018-08-29 (~182 days)",
+    "eligible_customers": 48754,
+    "inactive_future_1_count": 48214,
+    "returned_future_0_count": 540,
+    "inactive_rate_pct": 98.89
+  },
+  "train_rows": 36565,
+  "test_rows": 12189,
+  "model_comparisons": [
+    {
+      "model": "Majority Baseline (DummyClassifier)",
+      "metrics": {
+        "precision_inactive_1": 0.9889,
+        "recall_inactive_1": 1.0,
+        "f1_inactive_1": 0.9944,
+        "precision_returning_0": 0.0,
+        "recall_returning_0": 0.0,
+        "f1_returning_0": 0.0,
+        "macro_f1": 0.4972,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.5,
+        "confusion_matrix_labels": [
+          "Returned (0)",
+          "Inactive (1)"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            135
+          ],
+          [
+            0,
+            12054
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Logistic Regression (Balanced)",
+      "metrics": {
+        "precision_inactive_1": 0.992,
+        "recall_inactive_1": 0.5773,
+        "f1_inactive_1": 0.7299,
+        "precision_returning_0": 0.0153,
+        "recall_returning_0": 0.5852,
+        "f1_returning_0": 0.0298,
+        "macro_f1": 0.3798,
+        "balanced_accuracy": 0.5813,
+        "roc_auc": 0.6107,
+        "confusion_matrix_labels": [
+          "Returned (0)",
+          "Inactive (1)"
+        ],
+        "confusion_matrix": [
+          [
+            79,
+            56
+          ],
+          [
+            5095,
+            6959
+          ]
+        ]
+      }
+    },
+    {
+      "model": "Random Forest (Balanced Subsample)",
+      "metrics": {
+        "precision_inactive_1": 0.9895,
+        "recall_inactive_1": 0.9029,
+        "f1_inactive_1": 0.9442,
+        "precision_returning_0": 0.016,
+        "recall_returning_0": 0.1407,
+        "f1_returning_0": 0.0287,
+        "macro_f1": 0.4864,
+        "balanced_accuracy": 0.5218,
+        "roc_auc": 0.5942,
+        "confusion_matrix_labels": [
+          "Returned (0)",
+          "Inactive (1)"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            116
+          ],
+          [
+            1171,
+            10883
+          ]
+        ]
+      }
+    }
+  ],
+  "best_model": "Logistic Regression (Balanced)",
+  "best_test_metrics": {
+    "precision_inactive_1": 0.992,
+    "recall_inactive_1": 0.5773,
+    "f1_inactive_1": 0.7299,
+    "precision_returning_0": 0.0153,
+    "recall_returning_0": 0.5852,
+    "f1_returning_0": 0.0298,
+    "macro_f1": 0.3798,
+    "balanced_accuracy": 0.5813,
+    "roc_auc": 0.6107,
+    "confusion_matrix_labels": [
+      "Returned (0)",
+      "Inactive (1)"
+    ],
+    "confusion_matrix": [
+      [
+        79,
+        56
+      ],
+      [
+        5095,
+        6959
+      ]
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "cat__customer_state_MS",
+      "importance": 3.2999
+    },
+    {
+      "feature": "cat__customer_state_PB",
+      "importance": 2.9498
+    },
+    {
+      "feature": "cat__customer_state_PI",
+      "importance": 2.9279
+    },
+    {
+      "feature": "cat__customer_state_TO",
+      "importance": 1.7524
+    },
+    {
+      "feature": "cat__customer_state_AM",
+      "importance": 1.3012
+    },
+    {
+      "feature": "cat__customer_state_AC",
+      "importance": 1.2147
+    },
+    {
+      "feature": "cat__customer_state_GO",
+      "importance": 1.1497
+    },
+    {
+      "feature": "cat__customer_state_RS",
+      "importance": 1.0282
+    },
+    {
+      "feature": "num__recency_at_cutoff_days",
+      "importance": 1.0036
+    },
+    {
+      "feature": "num__past_avg_order_value",
+      "importance": 0.9849
+    },
+    {
+      "feature": "num__tenure_days",
+      "importance": 0.844
+    },
+    {
+      "feature": "cat__customer_state_SP",
+      "importance": 0.8293
+    },
+    {
+      "feature": "cat__customer_state_AP",
+      "importance": 0.8207
+    },
+    {
+      "feature": "cat__customer_state_MA",
+      "importance": 0.7784
+    },
+    {
+      "feature": "cat__customer_state_MG",
+      "importance": 0.7548
+    }
+  ],
+  "risk_tier_distribution": [
+    {
+      "risk_tier": "Moderate Inactivity Risk",
+      "customer_count": 34082
+    },
+    {
+      "risk_tier": "Low Risk (Higher Return Propensity)",
+      "customer_count": 9491
+    },
+    {
+      "risk_tier": "High Inactivity Risk",
+      "customer_count": 5181
+    }
+  ],
+  "artifact_path": "trained_models\\customer_inactivity.joblib"
+}

@@ -1,0 +1,10 @@
+raw_file,processed_file,raw_rows,processed_rows,row_difference,raw_columns,processed_columns
+product_category_name_translation.csv,product_categories.csv,71,73,2,2,2
+olist_geolocation_dataset.csv,geolocation.csv,1000163,19015,-981148,5,6
+olist_customers_dataset.csv,customers.csv,99441,99441,0,5,5
+olist_sellers_dataset.csv,sellers.csv,3095,3095,0,4,4
+olist_products_dataset.csv,products.csv,32951,32951,0,9,9
+olist_orders_dataset.csv,orders.csv,99441,99441,0,8,8
+olist_order_items_dataset.csv,order_items.csv,112650,112650,0,7,7
+olist_order_payments_dataset.csv,payments.csv,103886,103886,0,5,5
+olist_order_reviews_dataset.csv,reviews.csv,99224,99224,0,7,7

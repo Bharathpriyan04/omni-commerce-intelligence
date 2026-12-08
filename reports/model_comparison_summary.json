@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-07T16:45:58.664114+00:00",
+  "models": [
+    {
+      "task": "Customer Segmentation",
+      "model_name": "customer_segmentation_rfm_kmeans",
+      "best_model": "KMeans (k=4)",
+      "dataset_used": "Delivered customer RFM from omni_commerce_db (93,358 unique customers)",
+      "train_test_periods": "Full observed delivered history up to 2018-08-30T15:00:37+00:00",
+      "key_metrics": {
+        "k": 4,
+        "inertia": 79358.29,
+        "silhouette_score": 0.3733,
+        "calinski_harabasz_score": 78706.09,
+        "davies_bouldin_score": 0.766
+      },
+      "artifact_path": "trained_models\\customer_segmentation.joblib",
+      "limitations": [
+        "~97% of Olist customers have frequency=1, concentrating repeat-buyer variance into a small 3% cluster.",
+        "Static snapshot segments do not incorporate marketing channel or post-purchase return data."
+      ]
+    },
+    {
+      "task": "Sales Forecasting",
+      "model_name": "sales_forecasting_daily_revenue",
+      "best_model": "Random Forest Regressor",
+      "dataset_used": "Daily completed-order payment revenue (592 days)",
+      "train_test_periods": "Train: 2017-02-02 to 2018-03-02 (394 days) | Val: 2018-03-03 to 2018-05-26 (85 days) | Test: 2018-05-27 to 2018-08-19 (85 days)",
+      "key_metrics": {
+        "mae": 5851.37,
+        "rmse": 7425.65,
+        "mape_pct": 18.03
+      },
+      "artifact_path": "trained_models\\sales_forecasting.joblib",
+      "limitations": [
+        "Recursive multi-step forecasts accumulate variance as horizon increases.",
+        "No exogenous promotion/campaign regressors (e.g., Black Friday spikes) are included."
+      ]
+    },
+    {
+      "task": "Customer Inactivity Risk Prediction",
+      "model_name": "customer_inactivity_risk_classifier",
+      "best_model": "Logistic Regression (Balanced)",
+      "dataset_used": "Eligible historical customers (48,754 customers with >=30d pre-cutoff history)",
+      "train_test_periods": "Features <= 2018-02-28T23:59:59Z | Target Window: 2018-03-01 to 2018-08-29 (~182 days) | Train=36,565, Test=12,189 (75/25 stratified)",
+      "key_metrics": {
+        "roc_auc": 0.6107,
+        "balanced_accuracy": 0.5813,
+        "macro_f1": 0.3798,
+        "f1_inactive_1": 0.7299,
+        "recall_returning_0": 0.5852
+      },
+      "artifact_path": "trained_models\\customer_inactivity.joblib",
+      "limitations": [
+        "Models historical purchasing inactivity proxy, NOT verified subscription churn.",
+        "Severe class imbalance (~98.89% single-period inactivity) constrains minority-class precision."
+      ]
+    }
+  ],
+  "active_db_records": [
+    {
+      "id": 1,
+      "model_name": "customer_segmentation_rfm_kmeans",
+      "model_type": "KMeans (k=4)",
+      "model_version": "1.0.0",
+      "dataset_cutoff": "2018-08-30T20:30:37+05:30",
+      "trained_at": "2026-12-07T22:13:37.108194+05:30",
+      "status": "trained",
+      "artifact_path": "trained_models\\customer_segmentation.joblib",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "model_name": "sales_forecasting_daily_revenue",
+      "model_type": "Random Forest Regressor",
+      "model_version": "1.0.0",
+      "dataset_cutoff": "2018-08-19T05:30:00+05:30",
+      "trained_at": "2026-12-07T22:14:18.963826+05:30",
+      "status": "trained",
+      "artifact_path": "trained_models\\sales_forecasting.joblib",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "model_name": "customer_inactivity_risk_classifier",
+      "model_type": "Logistic Regression (Balanced)",
+      "model_version": "1.0.0",
+      "dataset_cutoff": "2018-03-01T05:29:59+05:30",
+      "trained_at": "2026-12-07T22:15:21.089405+05:30",
+      "status": "trained",
+      "artifact_path": "trained_models\\customer_inactivity.joblib",
+      "is_active": true
+    }
+  ]
+}

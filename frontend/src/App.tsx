@@ -1,0 +1,98 @@
+import React, { Suspense, lazy } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { AppLayout } from "./components/layout/AppLayout";
+import { ChartSkeleton, SkeletonBlock } from "./components/ui/StateNotice";
+import { FilterProvider } from "./context/FilterContext";
+
+const OverviewPage = lazy(() => import("./pages/OverviewPage").then((m) => ({ default: m.OverviewPage })));
+const SalesAnalyticsPage = lazy(() =>
+  import("./pages/SalesAnalyticsPage").then((m) => ({ default: m.SalesAnalyticsPage }))
+);
+const CustomerIntelligencePage = lazy(() =>
+  import("./pages/CustomerIntelligencePage").then((m) => ({ default: m.CustomerIntelligencePage }))
+);
+const CustomerSegmentationPage = lazy(() =>
+  import("./pages/CustomerSegmentationPage").then((m) => ({ default: m.CustomerSegmentationPage }))
+);
+const ProductAnalyticsPage = lazy(() =>
+  import("./pages/ProductAnalyticsPage").then((m) => ({ default: m.ProductAnalyticsPage }))
+);
+const DeliveryAnalyticsPage = lazy(() =>
+  import("./pages/DeliveryAnalyticsPage").then((m) => ({ default: m.DeliveryAnalyticsPage }))
+);
+const CustomerReviewsPage = lazy(() =>
+  import("./pages/CustomerReviewsPage").then((m) => ({ default: m.CustomerReviewsPage }))
+);
+const MLPredictionsPage = lazy(() =>
+  import("./pages/MLPredictionsPage").then((m) => ({ default: m.MLPredictionsPage }))
+);
+const ModelPerformancePage = lazy(() =>
+  import("./pages/ModelPerformancePage").then((m) => ({ default: m.ModelPerformancePage }))
+);
+const DataInsightsPage = lazy(() =>
+  import("./pages/DataInsightsPage").then((m) => ({ default: m.DataInsightsPage }))
+);
+const AboutProjectPage = lazy(() =>
+  import("./pages/AboutProjectPage").then((m) => ({ default: m.AboutProjectPage }))
+);
+
+const ROUTE_META: Record<string, { title: string; showFilters: boolean }> = {
+  "/": { title: "Executive Overview", showFilters: true },
+  "/sales": { title: "Sales Analytics", showFilters: true },
+  "/customers": { title: "Customer Intelligence", showFilters: true },
+  "/segmentation": { title: "Customer Segmentation", showFilters: false },
+  "/products": { title: "Product Analytics", showFilters: true },
+  "/delivery": { title: "Delivery Analytics", showFilters: true },
+  "/reviews": { title: "Customer Reviews", showFilters: true },
+  "/ml-predictions": { title: "ML Predictions", showFilters: false },
+  "/model-performance": { title: "Model Performance", showFilters: false },
+  "/insights": { title: "Data Insights", showFilters: true },
+  "/about": { title: "About Project", showFilters: false },
+};
+
+const PageFallback: React.FC = () => (
+  <div className="space-y-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <SkeletonBlock className="h-24" />
+      <SkeletonBlock className="h-24" />
+      <SkeletonBlock className="h-24" />
+    </div>
+    <ChartSkeleton heightClass="h-72" />
+  </div>
+);
+
+const AppShell: React.FC = () => {
+  const { pathname } = useLocation();
+  const meta = ROUTE_META[pathname] || { title: "OMNI-COMMERCE INTELLIGENCE", showFilters: false };
+
+  return (
+    <AppLayout pageTitle={meta.title} showFilters={meta.showFilters}>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<OverviewPage />} />
+          <Route path="/sales" element={<SalesAnalyticsPage />} />
+          <Route path="/customers" element={<CustomerIntelligencePage />} />
+          <Route path="/segmentation" element={<CustomerSegmentationPage />} />
+          <Route path="/products" element={<ProductAnalyticsPage />} />
+          <Route path="/delivery" element={<DeliveryAnalyticsPage />} />
+          <Route path="/reviews" element={<CustomerReviewsPage />} />
+          <Route path="/ml-predictions" element={<MLPredictionsPage />} />
+          <Route path="/model-performance" element={<ModelPerformancePage />} />
+          <Route path="/insights" element={<DataInsightsPage />} />
+          <Route path="/about" element={<AboutProjectPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </AppLayout>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <FilterProvider>
+      <AppShell />
+    </FilterProvider>
+  );
+};
+
+export default App;

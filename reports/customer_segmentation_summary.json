@@ -1,0 +1,105 @@
+{
+  "model_name": "customer_segmentation_rfm_kmeans",
+  "model_type": "KMeans (k=4)",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-07T16:43:37.108194+00:00",
+  "reference_date": "2018-08-30T15:00:37+00:00",
+  "customers_clustered": 93358,
+  "optimal_k": 4,
+  "k_evaluations": [
+    {
+      "k": 3,
+      "inertia": 120004.25,
+      "silhouette_score": 0.361,
+      "calinski_harabasz_score": 62262.44,
+      "davies_bouldin_score": 0.896
+    },
+    {
+      "k": 4,
+      "inertia": 79358.29,
+      "silhouette_score": 0.3733,
+      "calinski_harabasz_score": 78706.09,
+      "davies_bouldin_score": 0.766
+    },
+    {
+      "k": 5,
+      "inertia": 63899.16,
+      "silhouette_score": 0.3579,
+      "calinski_harabasz_score": 78956.09,
+      "davies_bouldin_score": 0.8211
+    },
+    {
+      "k": 6,
+      "inertia": 52802.04,
+      "silhouette_score": 0.3475,
+      "calinski_harabasz_score": 80362.64,
+      "davies_bouldin_score": 0.8491
+    }
+  ],
+  "best_metrics": {
+    "k": 4,
+    "inertia": 79358.29,
+    "silhouette_score": 0.3733,
+    "calinski_harabasz_score": 78706.09,
+    "davies_bouldin_score": 0.766
+  },
+  "segment_profiles": [
+    {
+      "cluster_id": 1,
+      "customer_count": 27706,
+      "mean_recency_days": 175.69,
+      "median_recency_days": 171.21,
+      "mean_frequency": 1.0,
+      "repeat_customer_pct": 0.0,
+      "mean_monetary": 320.17,
+      "median_monetary": 212.03,
+      "total_revenue": 8870553.04,
+      "revenue_share_pct": 57.52,
+      "customer_share_pct": 29.68,
+      "segment_label": "High-Value Recent Buyers"
+    },
+    {
+      "cluster_id": 3,
+      "customer_count": 27180,
+      "mean_recency_days": 424.71,
+      "median_recency_days": 416.82,
+      "mean_frequency": 1.0,
+      "repeat_customer_pct": 0.0,
+      "mean_monetary": 118.03,
+      "median_monetary": 97.71,
+      "total_revenue": 3208138.12,
+      "revenue_share_pct": 20.8,
+      "customer_share_pct": 29.11,
+      "segment_label": "At-Risk / Dormant Low-Spend"
+    },
+    {
+      "cluster_id": 0,
+      "customer_count": 35671,
+      "mean_recency_days": 146.7,
+      "median_recency_days": 146.09,
+      "mean_frequency": 1.0,
+      "repeat_customer_pct": 0.0,
+      "mean_monetary": 69.51,
+      "median_monetary": 66.31,
+      "total_revenue": 2479413.4,
+      "revenue_share_pct": 16.08,
+      "customer_share_pct": 38.21,
+      "segment_label": "Recent Standard Buyers"
+    },
+    {
+      "cluster_id": 2,
+      "customer_count": 2801,
+      "mean_recency_days": 220.81,
+      "median_recency_days": 199.78,
+      "mean_frequency": 2.11,
+      "repeat_customer_pct": 100.0,
+      "mean_monetary": 308.59,
+      "median_monetary": 225.55,
+      "total_revenue": 864357.21,
+      "revenue_share_pct": 5.6,
+      "customer_share_pct": 3.0,
+      "segment_label": "Loyal Repeat Buyers"
+    }
+  ],
+  "artifact_path": "trained_models\\customer_segmentation.joblib"
+}

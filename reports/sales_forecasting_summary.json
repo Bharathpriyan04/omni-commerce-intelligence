@@ -1,0 +1,135 @@
+{
+  "model_name": "sales_forecasting_daily_revenue",
+  "model_type": "Random Forest Regressor",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-07T16:44:18.963826+00:00",
+  "series_range": {
+    "start_date": "2017-01-05",
+    "end_date": "2018-08-19",
+    "total_days": 592,
+    "train_period": "2017-02-02 to 2018-03-02 (394 days)",
+    "val_period": "2018-03-03 to 2018-05-26 (85 days)",
+    "test_period": "2018-05-27 to 2018-08-19 (85 days)"
+  },
+  "model_comparisons": [
+    {
+      "model": "Seasonal Naive (lag_7)",
+      "val_metrics": {
+        "mae": 7957.17,
+        "rmse": 10618.26,
+        "mape_pct": 24.06
+      },
+      "test_metrics": {
+        "mae": 7647.23,
+        "rmse": 9706.97,
+        "mape_pct": 23.3
+      }
+    },
+    {
+      "model": "Random Forest Regressor",
+      "val_metrics": {
+        "mae": 6808.6,
+        "rmse": 9098.65,
+        "mape_pct": 19.48
+      },
+      "test_metrics": {
+        "mae": 5851.37,
+        "rmse": 7425.65,
+        "mape_pct": 18.03
+      }
+    },
+    {
+      "model": "Gradient Boosting Regressor",
+      "val_metrics": {
+        "mae": 8112.92,
+        "rmse": 10546.43,
+        "mape_pct": 24.0
+      },
+      "test_metrics": {
+        "mae": 8161.09,
+        "rmse": 10639.02,
+        "mape_pct": 24.47
+      }
+    }
+  ],
+  "best_model": "Random Forest Regressor",
+  "best_test_metrics": {
+    "mae": 5851.37,
+    "rmse": 7425.65,
+    "mape_pct": 18.03
+  },
+  "forecast_horizon_days": 30,
+  "future_forecast_preview": [
+    {
+      "ds": "2018-08-20",
+      "forecast_revenue": 43200.21,
+      "lower_bound_95": 28572.12,
+      "upper_bound_95": 57828.31,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-21",
+      "forecast_revenue": 42892.34,
+      "lower_bound_95": 27903.0,
+      "upper_bound_95": 57881.67,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-22",
+      "forecast_revenue": 42692.92,
+      "lower_bound_95": 27350.84,
+      "upper_bound_95": 58034.99,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-23",
+      "forecast_revenue": 42388.24,
+      "lower_bound_95": 26701.36,
+      "upper_bound_95": 58075.12,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-24",
+      "forecast_revenue": 37387.05,
+      "lower_bound_95": 21362.77,
+      "upper_bound_95": 53411.32,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-25",
+      "forecast_revenue": 26968.46,
+      "lower_bound_95": 10613.76,
+      "upper_bound_95": 43323.17,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-26",
+      "forecast_revenue": 27841.67,
+      "lower_bound_95": 11163.07,
+      "upper_bound_95": 44520.26,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-27",
+      "forecast_revenue": 43713.77,
+      "lower_bound_95": 26717.46,
+      "upper_bound_95": 60710.08,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-28",
+      "forecast_revenue": 43983.53,
+      "lower_bound_95": 26675.33,
+      "upper_bound_95": 61291.72,
+      "is_forecast": true
+    },
+    {
+      "ds": "2018-08-29",
+      "forecast_revenue": 43279.27,
+      "lower_bound_95": 25664.72,
+      "upper_bound_95": 60893.83,
+      "is_forecast": true
+    }
+  ],
+  "artifact_path": "trained_models\\sales_forecasting.joblib"
+}

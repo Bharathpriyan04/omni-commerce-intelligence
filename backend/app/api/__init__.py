@@ -1,0 +1,26 @@
+"""Top-level API router aggregating all v1 endpoints under /api."""
+
+from fastapi import APIRouter
+
+from app.api.routes import (
+    customers,
+    dashboard,
+    delivery,
+    health,
+    ml,
+    products,
+    reviews,
+    sales,
+    segmentation,
+)
+
+api_router = APIRouter(prefix="/api")
+api_router.include_router(health.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(sales.router)
+api_router.include_router(customers.router)
+api_router.include_router(products.router)
+api_router.include_router(delivery.router)
+api_router.include_router(reviews.router)
+api_router.include_router(segmentation.router)
+api_router.include_router(ml.router)

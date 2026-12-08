@@ -1,0 +1,15 @@
+.env
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+frontend/dist/
+datasets/raw/
+notebooks/
+reports/visualizations/
+*.log
+.DS_Store
+Thumbs.db

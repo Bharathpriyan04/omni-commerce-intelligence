@@ -1,0 +1,621 @@
+{
+  "generated_at_utc": "2026-12-07T15:18:12.617462+00:00",
+  "raw_directory": "D:\\DV Project\\datasets\\raw",
+  "zip_extraction": {
+    "archive_used": null,
+    "extracted_files": [],
+    "skipped_existing": []
+  },
+  "all_required_files_present": true,
+  "missing_files": [],
+  "total_files_validated": 9,
+  "total_raw_records": 1550922,
+  "files": {
+    "olist_customers_dataset.csv": {
+      "file_size_bytes": 9033957,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 99441,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "customer_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "customer_unique_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "dtype": "string",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "customer_city",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "customer_state",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "customer_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {}
+    },
+    "olist_orders_dataset.csv": {
+      "file_size_bytes": 17654914,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 99441,
+      "column_count": 8,
+      "columns": [
+        {
+          "name": "order_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "customer_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "order_status",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "order_purchase_timestamp",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "order_approved_at",
+          "dtype": "str",
+          "null_count": 160,
+          "null_percentage": 0.1609
+        },
+        {
+          "name": "order_delivered_carrier_date",
+          "dtype": "str",
+          "null_count": 1783,
+          "null_percentage": 1.793
+        },
+        {
+          "name": "order_delivered_customer_date",
+          "dtype": "str",
+          "null_count": 2965,
+          "null_percentage": 2.9817
+        },
+        {
+          "name": "order_estimated_delivery_date",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "order_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {
+        "order_purchase_timestamp": 0,
+        "order_approved_at": 0,
+        "order_delivered_carrier_date": 0,
+        "order_delivered_customer_date": 0,
+        "order_estimated_delivery_date": 0
+      },
+      "negative_value_counts": {}
+    },
+    "olist_order_items_dataset.csv": {
+      "file_size_bytes": 15438671,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 112650,
+      "column_count": 7,
+      "columns": [
+        {
+          "name": "order_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "order_item_id",
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "product_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "seller_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "shipping_limit_date",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "price",
+          "dtype": "float64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "freight_value",
+          "dtype": "float64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "order_id",
+        "order_item_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {
+        "shipping_limit_date": 0
+      },
+      "negative_value_counts": {
+        "price": 0,
+        "freight_value": 0
+      }
+    },
+    "olist_products_dataset.csv": {
+      "file_size_bytes": 2379446,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 32951,
+      "column_count": 9,
+      "columns": [
+        {
+          "name": "product_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "product_category_name",
+          "dtype": "str",
+          "null_count": 610,
+          "null_percentage": 1.8512
+        },
+        {
+          "name": "product_name_lenght",
+          "dtype": "float64",
+          "null_count": 610,
+          "null_percentage": 1.8512
+        },
+        {
+          "name": "product_description_lenght",
+          "dtype": "float64",
+          "null_count": 610,
+          "null_percentage": 1.8512
+        },
+        {
+          "name": "product_photos_qty",
+          "dtype": "float64",
+          "null_count": 610,
+          "null_percentage": 1.8512
+        },
+        {
+          "name": "product_weight_g",
+          "dtype": "float64",
+          "null_count": 2,
+          "null_percentage": 0.0061
+        },
+        {
+          "name": "product_length_cm",
+          "dtype": "float64",
+          "null_count": 2,
+          "null_percentage": 0.0061
+        },
+        {
+          "name": "product_height_cm",
+          "dtype": "float64",
+          "null_count": 2,
+          "null_percentage": 0.0061
+        },
+        {
+          "name": "product_width_cm",
+          "dtype": "float64",
+          "null_count": 2,
+          "null_percentage": 0.0061
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "product_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {
+        "product_name_lenght": 0,
+        "product_description_lenght": 0,
+        "product_photos_qty": 0,
+        "product_weight_g": 0,
+        "product_length_cm": 0,
+        "product_height_cm": 0,
+        "product_width_cm": 0
+      }
+    },
+    "olist_sellers_dataset.csv": {
+      "file_size_bytes": 174703,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 3095,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "seller_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "seller_zip_code_prefix",
+          "dtype": "string",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "seller_city",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "seller_state",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "seller_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {}
+    },
+    "olist_order_payments_dataset.csv": {
+      "file_size_bytes": 5777138,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 103886,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "order_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "payment_sequential",
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "payment_type",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "payment_installments",
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "payment_value",
+          "dtype": "float64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "order_id",
+        "payment_sequential"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {
+        "payment_installments": 0,
+        "payment_value": 0
+      }
+    },
+    "olist_order_reviews_dataset.csv": {
+      "file_size_bytes": 14451670,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 99224,
+      "column_count": 7,
+      "columns": [
+        {
+          "name": "review_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "order_id",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "review_score",
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "review_comment_title",
+          "dtype": "str",
+          "null_count": 87656,
+          "null_percentage": 88.3415
+        },
+        {
+          "name": "review_comment_message",
+          "dtype": "str",
+          "null_count": 58247,
+          "null_percentage": 58.7025
+        },
+        {
+          "name": "review_creation_date",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "review_answer_timestamp",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "review_id",
+        "order_id"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {
+        "review_creation_date": 0,
+        "review_answer_timestamp": 0
+      },
+      "negative_value_counts": {}
+    },
+    "olist_geolocation_dataset.csv": {
+      "file_size_bytes": 61273883,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 1000163,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "geolocation_zip_code_prefix",
+          "dtype": "string",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "geolocation_lat",
+          "dtype": "float64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "geolocation_lng",
+          "dtype": "float64",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "geolocation_city",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "geolocation_state",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 261831,
+      "primary_key_columns": [],
+      "primary_key_duplicate_count": null,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {}
+    },
+    "product_category_name_translation.csv": {
+      "file_size_bytes": 2613,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "row_count": 71,
+      "column_count": 2,
+      "columns": [
+        {
+          "name": "product_category_name",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "name": "product_category_name_english",
+          "dtype": "str",
+          "null_count": 0,
+          "null_percentage": 0.0
+        }
+      ],
+      "schema_valid": true,
+      "missing_expected_columns": [],
+      "unexpected_columns": [],
+      "exact_duplicate_rows": 0,
+      "primary_key_columns": [
+        "product_category_name"
+      ],
+      "primary_key_duplicate_count": 0,
+      "datetime_parse_failures": {},
+      "negative_value_counts": {}
+    }
+  },
+  "foreign_key_checks": [
+    {
+      "child_table": "olist_orders_dataset.csv",
+      "child_column": "customer_id",
+      "parent_table": "olist_customers_dataset.csv",
+      "parent_column": "customer_id",
+      "distinct_child_values": 99441,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_order_items_dataset.csv",
+      "child_column": "order_id",
+      "parent_table": "olist_orders_dataset.csv",
+      "parent_column": "order_id",
+      "distinct_child_values": 98666,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_order_items_dataset.csv",
+      "child_column": "product_id",
+      "parent_table": "olist_products_dataset.csv",
+      "parent_column": "product_id",
+      "distinct_child_values": 32951,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_order_items_dataset.csv",
+      "child_column": "seller_id",
+      "parent_table": "olist_sellers_dataset.csv",
+      "parent_column": "seller_id",
+      "distinct_child_values": 3095,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_order_payments_dataset.csv",
+      "child_column": "order_id",
+      "parent_table": "olist_orders_dataset.csv",
+      "parent_column": "order_id",
+      "distinct_child_values": 99440,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_order_reviews_dataset.csv",
+      "child_column": "order_id",
+      "parent_table": "olist_orders_dataset.csv",
+      "parent_column": "order_id",
+      "distinct_child_values": 98673,
+      "orphan_distinct_values": 0,
+      "sample_orphans": []
+    },
+    {
+      "child_table": "olist_products_dataset.csv",
+      "child_column": "product_category_name",
+      "parent_table": "product_category_name_translation.csv",
+      "parent_column": "product_category_name",
+      "distinct_child_values": 73,
+      "orphan_distinct_values": 2,
+      "sample_orphans": [
+        "pc_gamer",
+        "portateis_cozinha_e_preparadores_de_alimentos"
+      ]
+    }
+  ],
+  "domain_checks": {
+    "order_status_counts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "duplicate_review_ids": 814,
+    "review_score_counts": {
+      "5": 57328,
+      "4": 19142,
+      "1": 11424,
+      "3": 8179,
+      "2": 3151
+    },
+    "payment_type_counts": {
+      "credit_card": 76795,
+      "boleto": 19784,
+      "voucher": 5775,
+      "debit_card": 1529,
+      "not_defined": 3
+    },
+    "zero_value_payments": 9,
+    "geolocation_unique_zip_prefixes": 19015
+  }
+}

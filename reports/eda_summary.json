@@ -1,0 +1,765 @@
+{
+  "generated_at_utc": "2026-12-07T16:42:50.945745+00:00",
+  "business_rules": {
+    "completed_revenue_status": "delivered",
+    "excluded_from_revenue": [
+      "canceled",
+      "unavailable",
+      "shipped",
+      "invoiced",
+      "processing",
+      "created",
+      "approved"
+    ],
+    "revenue_aggregation": "Payments aggregated per order_id before order joins; item-level analytics sum order_items.price.",
+    "clv_definition": "Historical observed gross spend (sum of delivered order payments) per customer_unique_id; margin/COGS unavailable in Olist."
+  },
+  "sales_kpis": {
+    "total_all_orders": 99441,
+    "total_delivered_orders": 96478,
+    "total_revenue_payments_brl": 15422461.77,
+    "average_order_value_brl": 159.86,
+    "total_item_gmv_brl": 13221498.11,
+    "total_freight_brl": 2198275.64,
+    "total_items_sold": 110197
+  },
+  "order_status_distribution": [
+    {
+      "order_status": "delivered",
+      "order_count": 96478,
+      "payment_total": 15422461.77
+    },
+    {
+      "order_status": "shipped",
+      "order_count": 1107,
+      "payment_total": 177213.96
+    },
+    {
+      "order_status": "canceled",
+      "order_count": 625,
+      "payment_total": 143255.6
+    },
+    {
+      "order_status": "unavailable",
+      "order_count": 609,
+      "payment_total": 126479.51
+    },
+    {
+      "order_status": "invoiced",
+      "order_count": 314,
+      "payment_total": 69137.99
+    },
+    {
+      "order_status": "processing",
+      "order_count": 301,
+      "payment_total": 69394.11
+    },
+    {
+      "order_status": "created",
+      "order_count": 5,
+      "payment_total": 688.1
+    },
+    {
+      "order_status": "approved",
+      "order_count": 2,
+      "payment_total": 241.08
+    }
+  ],
+  "yearly_sales": [
+    {
+      "year": 2016,
+      "orders_count": 267,
+      "revenue": 46586.329999999994,
+      "avg_order_value": 175.1365789473684
+    },
+    {
+      "year": 2017,
+      "orders_count": 43428,
+      "revenue": 6922900.239999733,
+      "avg_order_value": 159.41098461821252
+    },
+    {
+      "year": 2018,
+      "orders_count": 52783,
+      "revenue": 8452975.199999858,
+      "avg_order_value": 160.14578936399707
+    }
+  ],
+  "monthly_sales": [
+    {
+      "year_month": "2016-09",
+      "year": 2016,
+      "orders_count": 1,
+      "unique_customers": 1,
+      "revenue": 0.0,
+      "avg_order_value": 0.0
+    },
+    {
+      "year_month": "2016-10",
+      "year": 2016,
+      "orders_count": 265,
+      "unique_customers": 262,
+      "revenue": 46566.70999999999,
+      "avg_order_value": 175.72343396226412
+    },
+    {
+      "year_month": "2016-12",
+      "year": 2016,
+      "orders_count": 1,
+      "unique_customers": 1,
+      "revenue": 19.62,
+      "avg_order_value": 19.62
+    },
+    {
+      "year_month": "2017-01",
+      "year": 2017,
+      "orders_count": 750,
+      "unique_customers": 718,
+      "revenue": 127545.66999999993,
+      "avg_order_value": 170.06089333333324
+    },
+    {
+      "year_month": "2017-02",
+      "year": 2017,
+      "orders_count": 1653,
+      "unique_customers": 1630,
+      "revenue": 271298.6499999996,
+      "avg_order_value": 164.1250151240167
+    },
+    {
+      "year_month": "2017-03",
+      "year": 2017,
+      "orders_count": 2546,
+      "unique_customers": 2508,
+      "revenue": 414369.39000000025,
+      "avg_order_value": 162.75309897879035
+    },
+    {
+      "year_month": "2017-04",
+      "year": 2017,
+      "orders_count": 2303,
+      "unique_customers": 2274,
+      "revenue": 390952.18000000063,
+      "avg_order_value": 169.75778549717788
+    },
+    {
+      "year_month": "2017-05",
+      "year": 2017,
+      "orders_count": 3546,
+      "unique_customers": 3479,
+      "revenue": 567066.7300000022,
+      "avg_order_value": 159.91729554427585
+    },
+    {
+      "year_month": "2017-06",
+      "year": 2017,
+      "orders_count": 3135,
+      "unique_customers": 3076,
+      "revenue": 490225.6000000038,
+      "avg_order_value": 156.37180223285608
+    },
+    {
+      "year_month": "2017-07",
+      "year": 2017,
+      "orders_count": 3872,
+      "unique_customers": 3802,
+      "revenue": 566403.9300000046,
+      "avg_order_value": 146.2820067148772
+    },
+    {
+      "year_month": "2017-08",
+      "year": 2017,
+      "orders_count": 4193,
+      "unique_customers": 4114,
+      "revenue": 646000.6100000032,
+      "avg_order_value": 154.06644645838378
+    },
+    {
+      "year_month": "2017-09",
+      "year": 2017,
+      "orders_count": 4150,
+      "unique_customers": 4083,
+      "revenue": 701169.99,
+      "avg_order_value": 168.95662409638555
+    },
+    {
+      "year_month": "2017-10",
+      "year": 2017,
+      "orders_count": 4478,
+      "unique_customers": 4417,
+      "revenue": 751140.2699999998,
+      "avg_order_value": 167.74012282268865
+    },
+    {
+      "year_month": "2017-11",
+      "year": 2017,
+      "orders_count": 7289,
+      "unique_customers": 7183,
+      "revenue": 1153528.0500000021,
+      "avg_order_value": 158.2560090547403
+    },
+    {
+      "year_month": "2017-12",
+      "year": 2017,
+      "orders_count": 5513,
+      "unique_customers": 5450,
+      "revenue": 843199.1700000024,
+      "avg_order_value": 152.9474278976968
+    },
+    {
+      "year_month": "2018-01",
+      "year": 2018,
+      "orders_count": 7069,
+      "unique_customers": 6974,
+      "revenue": 1078606.8600000027,
+      "avg_order_value": 152.58266515773133
+    },
+    {
+      "year_month": "2018-02",
+      "year": 2018,
+      "orders_count": 6555,
+      "unique_customers": 6400,
+      "revenue": 966510.8800000044,
+      "avg_order_value": 147.4463585049587
+    },
+    {
+      "year_month": "2018-03",
+      "year": 2018,
+      "orders_count": 7003,
+      "unique_customers": 6914,
+      "revenue": 1120677.999999995,
+      "avg_order_value": 160.02827359702914
+    },
+    {
+      "year_month": "2018-04",
+      "year": 2018,
+      "orders_count": 6798,
+      "unique_customers": 6744,
+      "revenue": 1132933.949999999,
+      "avg_order_value": 166.656950573698
+    },
+    {
+      "year_month": "2018-05",
+      "year": 2018,
+      "orders_count": 6749,
+      "unique_customers": 6693,
+      "revenue": 1128836.689999997,
+      "avg_order_value": 167.25984442139531
+    },
+    {
+      "year_month": "2018-06",
+      "year": 2018,
+      "orders_count": 6099,
+      "unique_customers": 6061,
+      "revenue": 1012090.6799999964,
+      "avg_order_value": 165.9437088047215
+    },
+    {
+      "year_month": "2018-07",
+      "year": 2018,
+      "orders_count": 6159,
+      "unique_customers": 6100,
+      "revenue": 1027903.8600000005,
+      "avg_order_value": 166.89460301997084
+    },
+    {
+      "year_month": "2018-08",
+      "year": 2018,
+      "orders_count": 6351,
+      "unique_customers": 6310,
+      "revenue": 985414.2799999933,
+      "avg_order_value": 155.1589167060295
+    }
+  ],
+  "top_10_categories": [
+    {
+      "category": "health_beauty",
+      "items_sold": 9465,
+      "orders_count": 8647,
+      "distinct_products": 2397,
+      "item_revenue": 1233131.72,
+      "freight_total": 178957.81,
+      "avg_item_price": 130.28333016376124
+    },
+    {
+      "category": "watches_gifts",
+      "items_sold": 5859,
+      "orders_count": 5495,
+      "distinct_products": 1300,
+      "item_revenue": 1166176.98,
+      "freight_total": 98156.14,
+      "avg_item_price": 199.04027649769586
+    },
+    {
+      "category": "bed_bath_table",
+      "items_sold": 10953,
+      "orders_count": 9272,
+      "distinct_products": 2991,
+      "item_revenue": 1023434.76,
+      "freight_total": 201774.5,
+      "avg_item_price": 93.43876198301835
+    },
+    {
+      "category": "sports_leisure",
+      "items_sold": 8431,
+      "orders_count": 7530,
+      "distinct_products": 2822,
+      "item_revenue": 954852.55,
+      "freight_total": 163404.36,
+      "avg_item_price": 113.25495789348831
+    },
+    {
+      "category": "computers_accessories",
+      "items_sold": 7644,
+      "orders_count": 6530,
+      "distinct_products": 1600,
+      "item_revenue": 888724.61,
+      "freight_total": 143999.16,
+      "avg_item_price": 116.26433935112506
+    },
+    {
+      "category": "furniture_decor",
+      "items_sold": 8160,
+      "orders_count": 6307,
+      "distinct_products": 2593,
+      "item_revenue": 711927.69,
+      "freight_total": 168402.23,
+      "avg_item_price": 87.24604044117648
+    },
+    {
+      "category": "housewares",
+      "items_sold": 6795,
+      "orders_count": 5743,
+      "distinct_products": 2282,
+      "item_revenue": 615628.69,
+      "freight_total": 142763.56,
+      "avg_item_price": 90.60024871228845
+    },
+    {
+      "category": "cool_stuff",
+      "items_sold": 3718,
+      "orders_count": 3559,
+      "distinct_products": 770,
+      "item_revenue": 610204.1,
+      "freight_total": 81476.79,
+      "avg_item_price": 164.1215976331361
+    },
+    {
+      "category": "auto",
+      "items_sold": 4140,
+      "orders_count": 3810,
+      "distinct_products": 1853,
+      "item_revenue": 578966.65,
+      "freight_total": 90488.1,
+      "avg_item_price": 139.84701690821257
+    },
+    {
+      "category": "toys",
+      "items_sold": 4030,
+      "orders_count": 3804,
+      "distinct_products": 1373,
+      "item_revenue": 471286.48,
+      "freight_total": 75774.58,
+      "avg_item_price": 116.94453598014888
+    }
+  ],
+  "bottom_5_categories": [
+    {
+      "category": "flowers",
+      "items_sold": 33,
+      "orders_count": 29,
+      "distinct_products": 14,
+      "item_revenue": 1110.04,
+      "freight_total": 488.87,
+      "avg_item_price": 33.63757575757576
+    },
+    {
+      "category": "home_comfort_2",
+      "items_sold": 30,
+      "orders_count": 24,
+      "distinct_products": 5,
+      "item_revenue": 760.27,
+      "freight_total": 410.31,
+      "avg_item_price": 25.342333333333332
+    },
+    {
+      "category": "cds_dvds_musicals",
+      "items_sold": 14,
+      "orders_count": 12,
+      "distinct_products": 1,
+      "item_revenue": 730.0,
+      "freight_total": 224.99,
+      "avg_item_price": 52.142857142857146
+    },
+    {
+      "category": "fashion_childrens_clothes",
+      "items_sold": 7,
+      "orders_count": 7,
+      "distinct_products": 4,
+      "item_revenue": 519.95,
+      "freight_total": 78.72,
+      "avg_item_price": 74.27857142857142
+    },
+    {
+      "category": "security_and_services",
+      "items_sold": 2,
+      "orders_count": 2,
+      "distinct_products": 2,
+      "item_revenue": 283.29,
+      "freight_total": 41.22,
+      "avg_item_price": 141.645
+    }
+  ],
+  "top_10_states": [
+    {
+      "state": "SP",
+      "orders_count": 40501,
+      "unique_customers": 39156,
+      "revenue": 5770266.1899998775,
+      "avg_order_value": 142.4757083950587,
+      "avg_delivery_days": 8.761385996084925,
+      "late_delivery_pct": 5.894700449449301
+    },
+    {
+      "state": "RJ",
+      "orders_count": 12350,
+      "unique_customers": 11917,
+      "revenue": 2055690.4499999948,
+      "avg_order_value": 166.4526680161939,
+      "avg_delivery_days": 15.30943754217274,
+      "late_delivery_pct": 13.473684210526315
+    },
+    {
+      "state": "MG",
+      "orders_count": 11354,
+      "unique_customers": 11001,
+      "revenue": 1819277.610000005,
+      "avg_order_value": 160.23230667606174,
+      "avg_delivery_days": 12.008665646060452,
+      "late_delivery_pct": 5.61035758323058
+    },
+    {
+      "state": "RS",
+      "orders_count": 5345,
+      "unique_customers": 5168,
+      "revenue": 861802.3999999965,
+      "avg_order_value": 161.23524789522853,
+      "avg_delivery_days": 15.300276192406853,
+      "late_delivery_pct": 7.1482035928143715
+    },
+    {
+      "state": "PR",
+      "orders_count": 4923,
+      "unique_customers": 4769,
+      "revenue": 781919.5499999993,
+      "avg_order_value": 158.82989031078597,
+      "avg_delivery_days": 11.991582227413275,
+      "late_delivery_pct": 4.996953077391835
+    },
+    {
+      "state": "SC",
+      "orders_count": 3546,
+      "unique_customers": 3449,
+      "revenue": 595208.4000000014,
+      "avg_order_value": 167.85346869712393,
+      "avg_delivery_days": 14.954782876767771,
+      "late_delivery_pct": 9.75747320924986
+    },
+    {
+      "state": "BA",
+      "orders_count": 3256,
+      "unique_customers": 3158,
+      "revenue": 591270.6000000013,
+      "avg_order_value": 181.594164619165,
+      "avg_delivery_days": 19.335465824489262,
+      "late_delivery_pct": 14.035626535626536
+    },
+    {
+      "state": "DF",
+      "orders_count": 2080,
+      "unique_customers": 2019,
+      "revenue": 346146.17000000045,
+      "avg_order_value": 166.4164278846156,
+      "avg_delivery_days": 12.967568108974358,
+      "late_delivery_pct": 7.0673076923076925
+    },
+    {
+      "state": "GO",
+      "orders_count": 1957,
+      "unique_customers": 1895,
+      "revenue": 334294.2200000003,
+      "avg_order_value": 170.8197342871744,
+      "avg_delivery_days": 15.606338535456764,
+      "late_delivery_pct": 8.175779253960142
+    },
+    {
+      "state": "ES",
+      "orders_count": 1995,
+      "unique_customers": 1928,
+      "revenue": 317682.6500000016,
+      "avg_order_value": 159.23942355889804,
+      "avg_delivery_days": 15.789307110368513,
+      "late_delivery_pct": 12.230576441102757
+    }
+  ],
+  "payment_methods": [
+    {
+      "payment_type": "credit_card",
+      "transaction_count": 74586,
+      "orders_count": 74304,
+      "total_payment_value": 12101094.88,
+      "avg_payment_value": 162.24351594132946,
+      "avg_installments": 3.5013139195023193
+    },
+    {
+      "payment_type": "boleto",
+      "transaction_count": 19191,
+      "orders_count": 19191,
+      "total_payment_value": 2769932.58,
+      "avg_payment_value": 144.33497889635765,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "voucher",
+      "transaction_count": 5493,
+      "orders_count": 3679,
+      "total_payment_value": 343013.19,
+      "avg_payment_value": 62.44551064991808,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "debit_card",
+      "transaction_count": 1486,
+      "orders_count": 1485,
+      "total_payment_value": 208421.12,
+      "avg_payment_value": 140.2564737550471,
+      "avg_installments": 1.0
+    }
+  ],
+  "customer_metrics": {
+    "total_unique_customers_all_statuses": 96096,
+    "delivered_unique_customers": 93358,
+    "one_time_customers": 90557,
+    "repeat_customers": 2801,
+    "repeat_customer_pct": 3.0,
+    "avg_purchase_frequency": 1.0334,
+    "avg_historical_clv_brl": 165.2,
+    "median_historical_clv_brl": 107.78,
+    "spend_quantiles_brl": {
+      "0.0": 0.0,
+      "0.25": 63.05,
+      "0.5": 107.78,
+      "0.75": 182.56,
+      "0.95": 469.62,
+      "0.99": 1097.06,
+      "1.0": 13664.08
+    }
+  },
+  "top_10_products": [
+    {
+      "product_id": "bb50f2e236e5eea0100680137654686c",
+      "category": "health_beauty",
+      "units_sold": 194,
+      "orders_count": 186,
+      "total_revenue": 63560.0,
+      "avg_price": 327.62886597938143
+    },
+    {
+      "product_id": "6cdd53843498f92890544667809f1595",
+      "category": "health_beauty",
+      "units_sold": 153,
+      "orders_count": 148,
+      "total_revenue": 53652.3,
+      "avg_price": 350.6686274509804
+    },
+    {
+      "product_id": "d6160fb7873f184099d9bc95e30376af",
+      "category": "computers",
+      "units_sold": 33,
+      "orders_count": 33,
+      "total_revenue": 45949.35,
+      "avg_price": 1392.4045454545455
+    },
+    {
+      "product_id": "d1c427060a0f73f6b889a5c7c61f2ac4",
+      "category": "computers_accessories",
+      "units_sold": 332,
+      "orders_count": 313,
+      "total_revenue": 45620.56,
+      "avg_price": 137.4113253012048
+    },
+    {
+      "product_id": "99a4788cb24856965c36a24e339b6058",
+      "category": "bed_bath_table",
+      "units_sold": 477,
+      "orders_count": 456,
+      "total_revenue": 42049.66,
+      "avg_price": 88.15442348008386
+    },
+    {
+      "product_id": "3dd2a17168ec895c781a9191c1e95ad7",
+      "category": "computers_accessories",
+      "units_sold": 272,
+      "orders_count": 253,
+      "total_revenue": 40782.8,
+      "avg_price": 149.93676470588235
+    },
+    {
+      "product_id": "25c38557cf793876c5abdd5931f922db",
+      "category": "baby",
+      "units_sold": 38,
+      "orders_count": 38,
+      "total_revenue": 38907.32,
+      "avg_price": 1023.8768421052631
+    },
+    {
+      "product_id": "5f504b3a1c75b73d6151be81eb05bdc9",
+      "category": "cool_stuff",
+      "units_sold": 63,
+      "orders_count": 63,
+      "total_revenue": 37733.9,
+      "avg_price": 598.9507936507937
+    },
+    {
+      "product_id": "53b36df67ebb7c41585e8d54d6772e08",
+      "category": "watches_gifts",
+      "units_sold": 321,
+      "orders_count": 304,
+      "total_revenue": 37454.63,
+      "avg_price": 116.68109034267913
+    },
+    {
+      "product_id": "aca2eb7d00ea1a7b8ebd4e68314663af",
+      "category": "furniture_decor",
+      "units_sold": 520,
+      "orders_count": 425,
+      "total_revenue": 37104.3,
+      "avg_price": 71.35442307692308
+    }
+  ],
+  "delivery_metrics": {
+    "delivered_with_timestamp": 96470,
+    "avg_actual_delivery_days": 12.56,
+    "median_actual_delivery_days": 10.22,
+    "avg_estimated_delivery_days": 23.74,
+    "avg_days_ahead_of_estimate": 11.18,
+    "late_orders_count": 7826,
+    "late_delivery_pct": 8.11
+  },
+  "review_metrics": {
+    "total_reviews": 99224,
+    "avg_review_score": 4.086,
+    "score_distribution": [
+      {
+        "review_score": 1,
+        "review_count": 11424
+      },
+      {
+        "review_score": 2,
+        "review_count": 3151
+      },
+      {
+        "review_score": 3,
+        "review_count": 8179
+      },
+      {
+        "review_score": 4,
+        "review_count": 19142
+      },
+      {
+        "review_score": 5,
+        "review_count": 57328
+      }
+    ],
+    "top_5_reviewed_categories": [
+      {
+        "category": "books_general_interest",
+        "review_count": 492,
+        "avg_review_score": 4.534552845528455
+      },
+      {
+        "category": "food_drink",
+        "review_count": 223,
+        "avg_review_score": 4.448430493273543
+      },
+      {
+        "category": "books_imported",
+        "review_count": 50,
+        "avg_review_score": 4.44
+      },
+      {
+        "category": "books_technical",
+        "review_count": 257,
+        "avg_review_score": 4.4319066147859925
+      },
+      {
+        "category": "small_appliances_home_oven_and_coffee",
+        "review_count": 72,
+        "avg_review_score": 4.430555555555555
+      }
+    ],
+    "bottom_5_reviewed_categories": [
+      {
+        "category": "fixed_telephony",
+        "review_count": 210,
+        "avg_review_score": 3.966666666666667
+      },
+      {
+        "category": "home_confort",
+        "review_count": 393,
+        "avg_review_score": 3.8829516539440205
+      },
+      {
+        "category": "audio",
+        "review_count": 346,
+        "avg_review_score": 3.832369942196532
+      },
+      {
+        "category": "fashion_male_clothing",
+        "review_count": 105,
+        "avg_review_score": 3.819047619047619
+      },
+      {
+        "category": "office_furniture",
+        "review_count": 1249,
+        "avg_review_score": 3.643714971977582
+      }
+    ],
+    "delay_vs_review": [
+      {
+        "delivery_bucket": "1. Early (>7d)",
+        "orders_count": 70929,
+        "avg_review_score": 4.316995399155023
+      },
+      {
+        "delivery_bucket": "2. On Time (0-7d early)",
+        "orders_count": 17234,
+        "avg_review_score": 4.20085296506905
+      },
+      {
+        "delivery_bucket": "3. Late 1-3d",
+        "orders_count": 2636,
+        "avg_review_score": 3.7668816388467374
+      },
+      {
+        "delivery_bucket": "4. Late 4-7d",
+        "orders_count": 1773,
+        "avg_review_score": 2.317258883248731
+      },
+      {
+        "delivery_bucket": "5. Very Late (>7d)",
+        "orders_count": 3252,
+        "avg_review_score": 1.7293972939729396
+      }
+    ]
+  },
+  "charts": {
+    "monthly_revenue_html": "D:\\DV Project\\reports\\visualizations\\eda\\monthly_revenue_trend.html",
+    "category_revenue_html": "D:\\DV Project\\reports\\visualizations\\eda\\category_revenue_top15.html",
+    "state_revenue_html": "D:\\DV Project\\reports\\visualizations\\eda\\state_revenue_and_delivery.html",
+    "payment_methods_html": "D:\\DV Project\\reports\\visualizations\\eda\\payment_methods_distribution.html",
+    "order_status_html": "D:\\DV Project\\reports\\visualizations\\eda\\order_status_distribution.html",
+    "delay_vs_review_html": "D:\\DV Project\\reports\\visualizations\\eda\\delivery_delay_vs_review_score.html",
+    "review_dist_html": "D:\\DV Project\\reports\\visualizations\\eda\\review_score_distribution.html"
+  }
+}

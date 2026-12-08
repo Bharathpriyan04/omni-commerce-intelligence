@@ -1,0 +1,61 @@
+# Render Blueprint for OMNI-COMMERCE INTELLIGENCE (Free Tier)
+# Note: Render Free PostgreSQL is limited to 1 GB storage (our DB is ~218 MB)
+# and automatically expires after 30 days. Free Web Services have 512 MB RAM
+# and spin down after 15 minutes of inactivity.
+
+services:
+  # 1. Backend FastAPI Web Service (Free Tier)
+  - type: web
+    name: omni-commerce-api
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: ""
+      - key: FRONTEND_HOST
+        fromService:
+          type: web
+          name: omni-commerce-web
+          property: host
+      - key: DATABASE_URL
+        fromDatabase:
+          name: omni-commerce-db
+          property: connectionString
+
+  # 2. Frontend Vite + React Static Site (Free Tier)
+  - type: web
+    name: omni-commerce-web
+    runtime: static
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: omni-commerce-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  # 3. PostgreSQL Free Instance (1 GB max, expires after 30 days)
+  - name: omni-commerce-db
+    plan: free
+    region: oregon
+    databaseName: omni_commerce_db
+    user: omni_user
