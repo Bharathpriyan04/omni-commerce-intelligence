@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, lazy, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -22,11 +22,15 @@ import { useApiQuery } from "../hooks/useApiQuery";
 import type { SegmentProfilePoint } from "../types/api";
 import { formatBRL, formatNumber, formatPercent, formatShortDate } from "../utils/formatters";
 
+const SegmentGalaxy = lazy(() => import("../components/three/SegmentGalaxy"));
+
 const SEGMENT_COLORS = ["#2563eb", "#0ea5e9", "#f59e0b", "#10b981"];
 
 export const CustomerSegmentationPage: React.FC = () => {
   const segQ = useApiQuery("segmentation:summary", (sig) => fetchSegmentationSummary(sig));
   const data = segQ.data;
+  const [selectedCluster, setSelectedCluster] = useState<number | null>(null);
+  const selected = data?.segments.find((x) => x.cluster_id === selectedCluster) ?? null;
 
   const columns: ColumnDef<SegmentProfilePoint>[] = [
     {
@@ -83,6 +87,26 @@ export const CustomerSegmentationPage: React.FC = () => {
           loading={segQ.loading}
         />
       </div>
+
+      <ChartCard
+        title="3D Customer Segment Space"
+        subtitle="Interactive view of RFM segment centroids from the saved K-Means model"
+        loading={segQ.loading}
+        error={segQ.error}
+        isEmpty={!segQ.loading && (data?.segments.length ?? 0) === 0}
+        onRetry={segQ.refetch}
+        heightClass="h-auto"
+      >
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
+          <SegmentGalaxy segments={data?.segments || []} selectedId={selectedCluster} onSelect={setSelectedCluster} />
+        </Suspense>
+        {selected && (
+          <p className="mt-2 text-xs text-slate-700" aria-live="polite">
+            Selected <strong>{selected.segment_label}</strong>: {formatNumber(selected.customer_count)} customers,
+            {" "}{formatPercent(selected.revenue_share_pct)} of revenue, average spend {formatBRL(selected.mean_monetary)}.
+          </p>
+        )}
+      </ChartCard>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard
