@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { Suspense, lazy, useMemo } from "react";
 import {
   Area,
   AreaChart,
@@ -26,6 +26,8 @@ import { useApiQuery } from "../hooks/useApiQuery";
 import { formatBRL, formatBRLCompact, formatCategoryLabel, formatNumber } from "../utils/formatters";
 
 const COLORS = ["#2563eb", "#0ea5e9", "#10b981", "#f59e0b", "#6366f1"];
+
+const CategoryTowers = lazy(() => import("../components/three/CategoryTowers"));
 
 export const SalesAnalyticsPage: React.FC = () => {
   const { filters } = useGlobalFilters();
@@ -75,6 +77,20 @@ export const SalesAnalyticsPage: React.FC = () => {
           loading={salesQ.loading}
         />
       </div>
+
+      <ChartCard
+        title="3D Category Revenue Towers"
+        subtitle="Top categories by completed-order revenue; tower height is proportional to revenue"
+        loading={salesQ.loading}
+        error={salesQ.error}
+        isEmpty={!salesQ.loading && (s?.category_revenue.length ?? 0) === 0}
+        onRetry={salesQ.refetch}
+        heightClass="h-auto"
+      >
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-slate-200" />}>
+          <CategoryTowers categories={s?.category_revenue || []} />
+        </Suspense>
+      </ChartCard>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard
