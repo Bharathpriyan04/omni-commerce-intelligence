@@ -18,6 +18,7 @@ import {
 } from "recharts";
 import { DollarSign, ShoppingBag, TrendingUp } from "lucide-react";
 import { cleanFilterParams, fetchSalesOverview } from "../api/client";
+import { Bars3DPanel } from "../components/three/Bars3DPanel";
 import { ChartCard } from "../components/ui/ChartCard";
 import { KpiCard } from "../components/ui/KpiCard";
 import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
@@ -75,6 +76,23 @@ export const SalesAnalyticsPage: React.FC = () => {
           loading={salesQ.loading}
         />
       </div>
+
+      <Bars3DPanel
+        title="Monthly Revenue Skyline (3D)"
+        subtitle="One tower per month; height is that month's real completed-order revenue (BRL)"
+        rows={(s?.monthly_sales || []).map((m) => ({
+          id: m.year_month,
+          label: m.year_month,
+          value: m.revenue,
+          detail: `${formatNumber(m.orders_count)} orders`,
+        }))}
+        formatValue={formatBRL}
+        valueLabel="monthly revenue (BRL)"
+        layout="line"
+        loading={salesQ.loading}
+        error={salesQ.error}
+        onRetry={salesQ.refetch}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard
