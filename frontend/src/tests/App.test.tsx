@@ -21,6 +21,9 @@ vi.mock("../api/client", async () => {
     fetchMlSegments: vi.fn(),
     predictInactivityRisk: vi.fn(),
     fetchMlModels: vi.fn(),
+    fetchAuthStatus: vi.fn(),
+    fetchDataStatus: vi.fn(),
+    fetchKpiAudit: vi.fn(),
   };
 });
 
@@ -37,6 +40,22 @@ const SAMPLE_FILTERS = {
 };
 
 function setupDefaultMocks() {
+  mockedClient.fetchAuthStatus.mockResolvedValue({ auth_configured: false, authenticated: false, username: null });
+  mockedClient.fetchDataStatus.mockResolvedValue({ table_counts: { orders: 99441 }, materialized_view_rows: 99441, imports: [] });
+  mockedClient.fetchKpiAudit.mockResolvedValue({
+    generated_at: "2026-12-13T00:00:00Z",
+    overall_status: "fail",
+    passed: 1,
+    failed: 1,
+    unavailable: 1,
+    materialized_view_fresh: true,
+    materialized_view_detail: "ok",
+    checks: [
+      { metric: "total_revenue", dashboard_value: 100, independent_value: 100, tolerance: 0.01, status: "pass", source_tables: ["orders"], calculation: "sum", detail: null },
+      { metric: "average_order_value", dashboard_value: 5, independent_value: 6, tolerance: 0.01, status: "fail", source_tables: ["orders"], calculation: "avg", detail: null },
+      { metric: "average_review_score", dashboard_value: null, independent_value: null, tolerance: 0.001, status: "unavailable", source_tables: ["reviews"], calculation: "mean", detail: null },
+    ],
+  });
   mockedClient.fetchHealth.mockResolvedValue({
     status: "healthy",
     service: "Omni-Commerce Intelligence API",
@@ -160,7 +179,7 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
     setupDefaultMocks();
   });
 
-  it("renders persistent sidebar with all 11 navigation links and executive KPIs", async () => {
+  it("renders persistent sidebar with all 13 navigation links and executive KPIs", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
@@ -178,6 +197,8 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
       "ML Predictions",
       "Model Performance",
       "Data Insights",
+      "Marketing Funnel",
+      "Data & Quality",
       "About Project",
     ];
     for (const label of expectedNavs) {
@@ -277,5 +298,32 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
       expect(screen.getByText("sales_forecasting_daily_revenue")).toBeInTheDocument();
       expect(screen.getAllByText("Random Forest Regressor").length).toBeGreaterThanOrEqual(1);
     });
+  });
+
+  it("Data & Quality page shows pass, fail and unavailable KPI checks, never a fake zero", async () => {
+    render(
+      <MemoryRouter initialEntries={["/data"]}>
+        <App />
+      </MemoryRouter>
+    );
+    await waitFor(() => {
+      expect(screen.getByText("1 passed, 1 failed, 1 unavailable")).toBeInTheDocument();
+    });
+    expect(screen.getByText("fail")).toBeInTheDocument();
+    expect(screen.getAllByText("Unavailable").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Admin tools are locked/i)).toBeInTheDocument();
+  });
+
+  it("theme toggle switches the document between light and dark", async () => {
+    document.documentElement.classList.remove("dark");
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /switch to dark theme/i }));
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /switch to light theme/i }));
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });

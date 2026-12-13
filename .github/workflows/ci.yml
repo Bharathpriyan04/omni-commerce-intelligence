@@ -61,4 +61,4 @@ jobs:
       # The Olist CSVs are not committed (see docs/DATA_PROVENANCE.md), so tests that need loaded
       # data cannot run in CI. Only data-independent tests run here; data-backed tests run locally.
       - name: Data-independent tests
-        run: pytest tests/test_kpi_audit.py -k CompareHelper -q
+        run: pytest tests/test_kpi_audit.py tests/test_auth_exports_admin.py -k "CompareHelper or RateLimit or NotConfigured" -q

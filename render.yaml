@@ -19,6 +19,10 @@ services:
         value: production
       - key: APP_SECRET_KEY
         generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
       - key: CORS_ORIGINS
         value: https://omni-commerce-web.onrender.com
       - key: DATABASE_URL

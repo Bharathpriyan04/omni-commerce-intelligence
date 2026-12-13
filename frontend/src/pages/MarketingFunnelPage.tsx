@@ -2,6 +2,7 @@ import React from "react";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Clock, Handshake, Store, Target } from "lucide-react";
 import { fetchMarketingFunnel } from "../api/client";
+import { ExportMenu } from "../components/ui/ExportMenu";
 import { ChartCard } from "../components/ui/ChartCard";
 import { KpiCard } from "../components/ui/KpiCard";
 import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
@@ -18,6 +19,9 @@ export const MarketingFunnelPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <ExportMenu dataset="marketing-origin" label="Origin table" />
+      </div>
       {q.error && <ErrorBanner message={q.error} onRetry={q.refetch} />}
       {f && (
         <InfoCallout title="About this data">

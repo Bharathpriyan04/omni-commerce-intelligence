@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import { Bell, CheckCircle2, Menu, RotateCcw, ServerCrash } from "lucide-react";
+import { Bell, CheckCircle2, LogOut, Menu, Moon, RotateCcw, ServerCrash, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../hooks/useTheme";
 import { fetchHealth } from "../../api/client";
 import { useGlobalFilters } from "../../context/FilterContext";
 import { useApiQuery } from "../../hooks/useApiQuery";
@@ -27,6 +30,8 @@ export const Topbar: React.FC<TopbarProps> = ({
   } = useGlobalFilters();
 
   const [notifOpen, setNotifOpen] = useState(false);
+  const { theme, toggle } = useTheme();
+  const { isAdmin, logout } = useAuth();
   const { data: health } = useApiQuery("health", (signal) => fetchHealth(signal), 60_000);
 
   const hasActiveFilters = Boolean(
@@ -69,6 +74,32 @@ export const Topbar: React.FC<TopbarProps> = ({
             )}
             <span>{health ? `API ${health.status} (${health.models_loaded} ML)` : "Checking API..."}</span>
           </div>
+
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          {isAdmin ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <LogOut className="h-3.5 w-3.5" /> Admin sign out
+            </button>
+          ) : (
+            <Link
+              to="/data"
+              className="hidden sm:inline-flex rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Admin sign in
+            </Link>
+          )}
 
           {/* Notification bell for slow query notices */}
           <div className="relative">

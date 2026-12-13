@@ -14,6 +14,9 @@ import type {
   ReviewsOverviewResponse,
   SalesOverviewResponse,
   FunnelResponse,
+  KpiAuditReport,
+  DataStatus,
+  AuthStatus,
   SegmentationSummaryResponse,
 } from "../types/api";
 
@@ -46,7 +49,13 @@ export const apiClient = axios.create({
   },
 });
 
+let authToken: string | null = null;
+export function setAuthToken(token: string | null): void {
+  authToken = token;
+}
+
 apiClient.interceptors.request.use((config) => {
+  if (authToken) config.headers.set("Authorization", `Bearer ${authToken}`);
   (config as unknown as { metadata?: { startMs: number } }).metadata = { startMs: performance.now() };
   return config;
 });
@@ -227,4 +236,47 @@ export async function fetchMlModels(includeInactive = false, signal?: AbortSigna
 export async function fetchMarketingFunnel(signal?: AbortSignal): Promise<FunnelResponse> {
   const { data } = await apiClient.get<FunnelResponse>("/api/marketing/funnel", { signal });
   return data;
+}
+
+export async function fetchKpiAudit(signal?: AbortSignal): Promise<KpiAuditReport> {
+  const { data } = await apiClient.get<KpiAuditReport>("/api/audit/kpis", { signal });
+  return data;
+}
+
+export async function fetchDataStatus(signal?: AbortSignal): Promise<DataStatus> {
+  const { data } = await apiClient.get<DataStatus>("/api/data/status", { signal });
+  return data;
+}
+
+export async function fetchAuthStatus(signal?: AbortSignal): Promise<AuthStatus> {
+  const { data } = await apiClient.get<AuthStatus>("/api/auth/status", { signal });
+  return data;
+}
+
+export async function loginAdmin(username: string, password: string): Promise<{ access_token: string; expires_in: number }> {
+  const { data } = await apiClient.post("/api/auth/login", { username, password });
+  return data;
+}
+
+export async function refreshAnalytics(): Promise<{ materialized_view_rows: number }> {
+  const { data } = await apiClient.post("/api/data/refresh");
+  return data;
+}
+
+export async function uploadMarketingFunnel(
+  leads: File,
+  deals: File
+): Promise<{ marketing_leads: number; closed_deals: number; import_hash: string }> {
+  const form = new FormData();
+  form.append("leads", leads);
+  form.append("deals", deals);
+  const { data } = await apiClient.post("/api/data/upload/marketing-funnel", form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return data;
+}
+
+export function exportUrl(dataset: string, fmt: "csv" | "xlsx" | "pdf", params: Record<string, string> = {}): string {
+  const qs = new URLSearchParams(params).toString();
+  return `${API_BASE_URL}/api/export/${dataset}.${fmt}${qs ? `?${qs}` : ""}`;
 }

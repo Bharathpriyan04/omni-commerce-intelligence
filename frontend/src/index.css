@@ -19,3 +19,72 @@
     border-radius: 9999px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Dark theme. Components use light utility classes; in dark mode these are
+   remapped here so every page, card, table, input and chart follows the theme.
+   Toggle: <html class="dark"> (see hooks/useTheme.ts).
+--------------------------------------------------------------------------- */
+.dark body,
+.dark .bg-slate-50 { background-color: #0b1220; }
+.dark .bg-white,
+.dark .bg-white\/95 { background-color: #111b2e; }
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50\/70 { background-color: #0f1829; }
+.dark .bg-slate-100 { background-color: #1a2740; }
+.dark .bg-slate-200 { background-color: #243350; }
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover { background-color: #1a2740; }
+
+.dark .text-slate-900,
+.dark .text-slate-800 { color: #f1f5f9; }
+.dark .text-slate-700 { color: #dbe4f0; }
+.dark .text-slate-600 { color: #b6c3d6; }
+.dark .text-slate-500 { color: #94a3b8; }
+.dark .text-slate-400 { color: #7f8ea5; }
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/90,
+.dark .border-slate-300,
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #26344d; }
+
+.dark .bg-blue-50 { background-color: #12233f; }
+.dark .bg-emerald-50 { background-color: #0f2a26; }
+.dark .bg-amber-50 { background-color: #2f2410; }
+.dark .bg-rose-50 { background-color: #331721; }
+.dark .text-blue-600, .dark .text-blue-700, .dark .text-blue-900 { color: #8ab4ff; }
+.dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800, .dark .text-emerald-900 { color: #5eead4; }
+.dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900, .dark .text-amber-950 { color: #fcd34d; }
+.dark .text-rose-600, .dark .text-rose-700, .dark .text-rose-800 { color: #fda4af; }
+.dark .text-indigo-600 { color: #a5b4fc; }
+.dark .border-blue-100, .dark .border-blue-200, .dark .border-emerald-100, .dark .border-emerald-200,
+.dark .border-amber-100, .dark .border-amber-200, .dark .border-rose-100, .dark .border-rose-200,
+.dark .border-indigo-100 { border-color: #2b3d5c; }
+
+.dark input, .dark select, .dark textarea {
+  background-color: #0f1829;
+  color: #e2e8f0;
+  border-color: #2b3d5c;
+}
+.dark ::-webkit-scrollbar-thumb { background: #34455f; }
+
+/* Recharts */
+.dark .recharts-cartesian-grid line { stroke: #26344d; }
+.dark .recharts-cartesian-axis-tick-value,
+.dark .recharts-text { fill: #b6c3d6; }
+.dark .recharts-legend-item-text { color: #cbd5e1 !important; }
+.dark .recharts-default-tooltip {
+  background-color: #0b1220 !important;
+  border-color: #2b3d5c !important;
+}
+.dark .recharts-tooltip-label,
+.dark .recharts-tooltip-item { color: #e2e8f0 !important; }
+
+/* Tinted backgrounds, including translucent variants such as bg-blue-50/70 */
+.dark [class*="bg-blue-50"] { background-color: #12233f; }
+.dark [class*="bg-indigo-50"] { background-color: #1a2147; }
+.dark [class*="bg-emerald-50"], .dark [class*="bg-emerald-100"] { background-color: #0f2a26; }
+.dark [class*="bg-amber-50"], .dark [class*="bg-amber-100"] { background-color: #2f2410; }
+.dark [class*="bg-rose-50"] { background-color: #331721; }

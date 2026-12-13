@@ -364,3 +364,43 @@ export interface FunnelResponse {
   };
   notes: string[];
 }
+
+export interface KpiCheck {
+  metric: string;
+  dashboard_value: number | null;
+  independent_value: number | null;
+  tolerance: number;
+  status: "pass" | "fail" | "unavailable";
+  source_tables: string[];
+  calculation: string;
+  detail: string | null;
+}
+export interface KpiAuditReport {
+  generated_at: string;
+  overall_status: "pass" | "fail" | "unavailable";
+  passed: number;
+  failed: number;
+  unavailable: number;
+  materialized_view_fresh: boolean;
+  materialized_view_detail: string;
+  checks: KpiCheck[];
+}
+export interface ImportRecord {
+  id: number;
+  dataset_source: string;
+  imported_at: string;
+  status: string;
+  total_raw_records: number;
+  total_cleaned_records: number;
+  records_removed: number;
+}
+export interface DataStatus {
+  table_counts: Record<string, number>;
+  materialized_view_rows: number | null;
+  imports: ImportRecord[];
+}
+export interface AuthStatus {
+  auth_configured: boolean;
+  authenticated: boolean;
+  username: string | null;
+}

@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  Database,
   Megaphone,
   LayoutDashboard,
   MessageSquareText,
@@ -38,6 +39,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/ml-predictions", label: "ML Predictions", icon: <BrainCircuit className="h-4 w-4" /> },
   { to: "/model-performance", label: "Model Performance", icon: <Award className="h-4 w-4" /> },
   { to: "/insights", label: "Data Insights", icon: <Sparkles className="h-4 w-4" /> },
+  { to: "/data", label: "Data & Quality", icon: <Database className="h-4 w-4" /> },
   { to: "/about", label: "About Project", icon: <BookOpen className="h-4 w-4" /> },
 ];
 

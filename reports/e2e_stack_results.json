@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "overview_shows_api_order_count": {
+      "passed": true,
+      "detail": "96,478"
+    },
+    "page/sales": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/products": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/segmentation": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/customers": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/delivery": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/reviews": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/marketing": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/data": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/ml-predictions": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/model-performance": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/insights": {
+      "passed": true,
+      "detail": ""
+    },
+    "page/about": {
+      "passed": true,
+      "detail": ""
+    },
+    "3d_canvas/sales": {
+      "passed": true,
+      "detail": "2 canvas"
+    },
+    "3d_canvas/products": {
+      "passed": true,
+      "detail": "1 canvas"
+    },
+    "3d_canvas/segmentation": {
+      "passed": true,
+      "detail": "1 canvas"
+    },
+    "2d_table_toggle_removes_a_canvas": {
+      "passed": true,
+      "detail": ""
+    },
+    "dark_theme_applies_and_persists": {
+      "passed": true,
+      "detail": "body bg rgb(11, 18, 32)"
+    },
+    "login_wrong_password_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "login_success_unlocks_admin_tools": {
+      "passed": true,
+      "detail": ""
+    },
+    "admin_refresh_works": {
+      "passed": true,
+      "detail": ""
+    },
+    "export_xlsx_download_is_zip": {
+      "passed": true,
+      "detail": "marketing-origin.xlsx"
+    },
+    "no_horizontal_overflow_desktop": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_horizontal_overflow_tablet": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_horizontal_overflow_mobile": {
+      "passed": true,
+      "detail": ""
+    },
+    "mobile_menu_opens": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_page_errors": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_console_errors": {
+      "passed": true,
+      "detail": ""
+    }
+  },
+  "console_errors": [],
+  "page_errors": []
+}
