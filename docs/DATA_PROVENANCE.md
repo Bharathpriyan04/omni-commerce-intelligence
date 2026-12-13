@@ -55,3 +55,14 @@ b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6  olist_geolocat
 - Kaggle, IBGE and World Bank hosts were not reachable from the build environment, so no other external datasets were added.
 - Known data limits (surfaced in the UI, not hidden): 60 leads have no origin; only 380 of 842 closed-deal sellers exist in the marketplace `sellers` table; 797 deals declare a monthly revenue of 0 or blank (treated as "not declared"); 1 deal has a won date before first contact (excluded from time-to-close).
 - Reviews: the `mara` copy of `olist_order_reviews_dataset.csv` is byte-identical (same SHA-256) to the file already used (100,000 rows), so it does not resolve the 99,224-row discrepancy noted above.
+
+## Deployment bundles (added 2026-12-13)
+
+`datasets/bundle/` holds the cleaned Olist CSVs and the two funnel CSVs as `.tar.gz` so a fresh deployment can load itself (`backend/scripts/bootstrap_data.py`, which refuses to load if a SHA-256 differs).
+
+| Bundle | SHA-256 |
+|---|---|
+| `olist_processed.tar.gz` (9 cleaned tables) | `3c056ae9f34a5f699561073660ae162946dec73c9b4c285a2ecdf96d001f17a2` |
+| `olist_marketing_funnel.tar.gz` | `c6fcb999512eaaf6d187c7132e6491dba37d0ff1151e25be55508d167b8acd41` |
+
+Redistributed under the original CC BY-NC-SA 4.0 licence: attribution to Olist, non-commercial use, share-alike.

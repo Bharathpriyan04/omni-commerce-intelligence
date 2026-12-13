@@ -32,9 +32,11 @@ class SlidingWindow:
 
 
 def client_ip(request: Request) -> str:
+    # Behind Render's proxy the LAST X-Forwarded-For entry is the one the proxy itself appended; earlier
+    # entries are client-supplied and could be spoofed to dodge the limit.
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
+        return fwd.split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 
