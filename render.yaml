@@ -50,7 +50,6 @@ services:
     name: omni-commerce-web
     runtime: static
     plan: free
-    region: singapore
     branch: claude/project-audit-2026-12-09
     rootDir: frontend
     buildCommand: npm ci && npm run build
