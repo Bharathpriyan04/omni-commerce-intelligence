@@ -4,6 +4,9 @@ from fastapi import APIRouter
 
 from app.api.routes import (
     audit,
+    auth,
+    data_admin,
+    exports,
     customers,
     dashboard,
     delivery,
@@ -19,6 +22,9 @@ from app.api.routes import (
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
 api_router.include_router(audit.router)
+api_router.include_router(auth.router)
+api_router.include_router(data_admin.router)
+api_router.include_router(exports.router)
 api_router.include_router(marketing.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(sales.router)

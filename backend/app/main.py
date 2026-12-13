@@ -14,6 +14,7 @@ from app.api import api_router
 from app.config import get_settings
 from app.core.exceptions import AppError
 from app.core.logging_config import configure_logging
+from app.core.rate_limit import RateLimitMiddleware
 
 settings = get_settings()
 logger = configure_logging()
@@ -49,6 +50,9 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
 )
+
+
+app.add_middleware(RateLimitMiddleware)
 
 
 @app.middleware("http")

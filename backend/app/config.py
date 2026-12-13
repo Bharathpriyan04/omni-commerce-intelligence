@@ -66,6 +66,16 @@ class Settings:
         self.reports_dir: Path = Path(os.getenv("REPORTS_DIR") or (PROJECT_ROOT / "reports"))
         self.max_upload_size_mb: int = int(os.getenv("MAX_UPLOAD_SIZE_MB", "200"))
 
+        # --- authentication / rate limiting (all secrets come from the environment, never from code) ---
+        self.app_secret_key: str = os.getenv("APP_SECRET_KEY", "").strip()
+        self.admin_username: str = os.getenv("ADMIN_USERNAME", "admin").strip()
+        # Preferred: bcrypt hash. ADMIN_PASSWORD (plain text) is accepted for local development only.
+        self.admin_password_hash: str = os.getenv("ADMIN_PASSWORD_HASH", "").strip()
+        self.admin_password: str = os.getenv("ADMIN_PASSWORD", "")
+        self.access_token_minutes: int = int(os.getenv("ACCESS_TOKEN_MINUTES", "60"))
+        self.rate_limit_per_minute: int = int(os.getenv("RATE_LIMIT_PER_MINUTE", "240"))
+        self.login_rate_limit_per_minute: int = int(os.getenv("LOGIN_RATE_LIMIT_PER_MINUTE", "8"))
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
