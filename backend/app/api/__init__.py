@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.routes import (
+    audit,
     customers,
     dashboard,
     delivery,
@@ -16,6 +17,7 @@ from app.api.routes import (
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
+api_router.include_router(audit.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(sales.router)
 api_router.include_router(customers.router)
