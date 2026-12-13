@@ -42,3 +42,16 @@ b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6  olist_geolocat
 - KPI reconciliation of `/api/dashboard/summary` against independent pandas calculations on the raw CSVs: revenue R$ 15,422,461.77, delivered orders 96,478, delivered unique customers 93,358 and per-order average review score 4.1427 (API shows 4.143) all agree.
 - Backend tests: 27 passed, 2 failed (the review-count expectation above).
 - This was a local database only. No production database has been loaded or verified.
+
+## Added 2026-12-13: Olist Marketing Funnel dataset (open data)
+
+| File | Rows | SHA-256 (first 16) | Source |
+|---|---|---|---|
+| `olist_marketing_qualified_leads_dataset.csv` | 8,000 | `5537753b7549ce40` | GitHub `mara/mara-olist-ecommerce-data` @ `663660edff1b4cd711a172027081915771628b9f`, path `data/olist-marketing-funnel/` |
+| `olist_closed_deals_dataset.csv` | 842 | `1433f402d8fff00c` | same |
+
+- Original dataset: "Marketing Funnel by Olist" (Kaggle, `olistbr/marketing-funnel-olist`), licence **CC BY-NC-SA 4.0** (non-commercial, share-alike, attribution to Olist). The `mara` repository is MIT-licensed code that redistributes the CSVs; the data licence is Olist's.
+- Row counts match the published dataset (8,000 MQLs / 842 closed deals). Integrity checked: `mql_id` unique, every closed deal has a lead, `seller_id` unique.
+- Kaggle, IBGE and World Bank hosts were not reachable from the build environment, so no other external datasets were added.
+- Known data limits (surfaced in the UI, not hidden): 60 leads have no origin; only 380 of 842 closed-deal sellers exist in the marketplace `sellers` table; 797 deals declare a monthly revenue of 0 or blank (treated as "not declared"); 1 deal has a won date before first contact (excluded from time-to-close).
+- Reviews: the `mara` copy of `olist_order_reviews_dataset.csv` is byte-identical (same SHA-256) to the file already used (100,000 rows), so it does not resolve the 99,224-row discrepancy noted above.

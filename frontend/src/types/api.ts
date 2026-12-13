@@ -327,3 +327,40 @@ export interface ModelsListResponse {
   total_models: number;
   models: ModelRegistryItem[];
 }
+
+export interface FunnelOriginRow {
+  origin: string;
+  leads: number;
+  closed_deals: number;
+  conversion_pct: number | null;
+}
+export interface FunnelSegmentRow {
+  business_segment: string;
+  closed_deals: number;
+  deals_with_declared_revenue: number;
+  median_declared_monthly_revenue: number | null;
+}
+export interface FunnelMonthRow {
+  month: string;
+  leads: number;
+  closed_deals: number;
+}
+export interface FunnelResponse {
+  total_leads: number;
+  total_closed_deals: number;
+  overall_conversion_pct: number | null;
+  days_to_close_median: number | null;
+  days_to_close_mean: number | null;
+  deals_with_valid_close_time: number;
+  deals_excluded_negative_close_time: number;
+  by_origin: FunnelOriginRow[];
+  by_segment: FunnelSegmentRow[];
+  monthly: FunnelMonthRow[];
+  marketplace_link: {
+    closed_deal_sellers: number;
+    sellers_found_in_marketplace: number;
+    coverage_pct: number | null;
+    delivered_item_revenue_of_matched_sellers: number | null;
+  };
+  notes: string[];
+}

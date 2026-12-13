@@ -23,6 +23,9 @@ const DeliveryAnalyticsPage = lazy(() =>
 const CustomerReviewsPage = lazy(() =>
   import("./pages/CustomerReviewsPage").then((m) => ({ default: m.CustomerReviewsPage }))
 );
+const MarketingFunnelPage = lazy(() =>
+  import("./pages/MarketingFunnelPage").then((m) => ({ default: m.MarketingFunnelPage }))
+);
 const MLPredictionsPage = lazy(() =>
   import("./pages/MLPredictionsPage").then((m) => ({ default: m.MLPredictionsPage }))
 );
@@ -44,6 +47,7 @@ const ROUTE_META: Record<string, { title: string; showFilters: boolean }> = {
   "/products": { title: "Product Analytics", showFilters: true },
   "/delivery": { title: "Delivery Analytics", showFilters: true },
   "/reviews": { title: "Customer Reviews", showFilters: true },
+  "/marketing": { title: "Marketing Funnel", showFilters: false },
   "/ml-predictions": { title: "ML Predictions", showFilters: false },
   "/model-performance": { title: "Model Performance", showFilters: false },
   "/insights": { title: "Data Insights", showFilters: true },
@@ -76,6 +80,7 @@ const AppShell: React.FC = () => {
           <Route path="/products" element={<ProductAnalyticsPage />} />
           <Route path="/delivery" element={<DeliveryAnalyticsPage />} />
           <Route path="/reviews" element={<CustomerReviewsPage />} />
+          <Route path="/marketing" element={<MarketingFunnelPage />} />
           <Route path="/ml-predictions" element={<MLPredictionsPage />} />
           <Route path="/model-performance" element={<ModelPerformancePage />} />
           <Route path="/insights" element={<DataInsightsPage />} />

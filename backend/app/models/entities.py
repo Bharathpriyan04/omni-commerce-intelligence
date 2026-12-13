@@ -255,3 +255,46 @@ class PredictionResult(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utcnow, index=True)
 
     model_metric: Mapped[ModelMetric] = relationship(back_populates="predictions")
+
+
+class MarketingLead(Base):
+    """Olist Marketing Funnel dataset: marketing qualified leads (MQLs)."""
+
+    __tablename__ = "marketing_leads"
+
+    mql_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    first_contact_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    landing_page_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    # Nullable on purpose: the source file has blank origins; they are reported as "not recorded".
+    origin: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+
+    deal: Mapped["ClosedDeal | None"] = relationship(back_populates="lead", uselist=False)
+
+
+class ClosedDeal(Base):
+    """Olist Marketing Funnel dataset: leads that became sellers.
+
+    ``seller_id`` is intentionally NOT a foreign key: most closed-deal sellers have not (yet) sold on
+    the marketplace in the orders dataset, so they do not exist in ``sellers``.
+    """
+
+    __tablename__ = "closed_deals"
+
+    mql_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("marketing_leads.mql_id", ondelete="CASCADE"), primary_key=True
+    )
+    seller_id: Mapped[str] = mapped_column(String(64), nullable=False, unique=True, index=True)
+    sdr_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    sr_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    won_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    business_segment: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    lead_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    lead_behaviour_profile: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    has_company: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    has_gtin: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    average_stock: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    business_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    declared_product_catalog_size: Mapped[float | None] = mapped_column(Float, nullable=True)
+    declared_monthly_revenue: Mapped[Decimal | None] = mapped_column(Numeric(16, 2), nullable=True)
+
+    lead: Mapped[MarketingLead] = relationship(back_populates="deal")

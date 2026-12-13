@@ -13,6 +13,7 @@ import type {
   ProductsOverviewResponse,
   ReviewsOverviewResponse,
   SalesOverviewResponse,
+  FunnelResponse,
   SegmentationSummaryResponse,
 } from "../types/api";
 
@@ -220,5 +221,10 @@ export async function fetchMlModels(includeInactive = false, signal?: AbortSigna
     params: { include_inactive: includeInactive },
     signal,
   });
+  return data;
+}
+
+export async function fetchMarketingFunnel(signal?: AbortSignal): Promise<FunnelResponse> {
+  const { data } = await apiClient.get<FunnelResponse>("/api/marketing/funnel", { signal });
   return data;
 }
