@@ -47,6 +47,26 @@ def _clean(df: pd.DataFrame) -> list[dict[str, Any]]:
     return [{k: (None if pd.isna(v) else v) for k, v in row.items()} for row in df.to_dict("records")]
 
 
+def _bulk_insert(conn, table: str, columns: list[str], rows: list[dict[str, Any]], chunk: int = 1000) -> None:
+    """Insert rows with multi-row VALUES statements (one round trip per chunk, not per row).
+
+    Matters on remote databases: row-by-row executemany takes minutes across regions.
+    """
+    cols = ", ".join(columns)
+    for start in range(0, len(rows), chunk):
+        part = rows[start:start + chunk]
+        params: dict[str, Any] = {}
+        tuples = []
+        for i, row in enumerate(part):
+            names = []
+            for c in columns:
+                key = f"{c}_{i}"
+                params[key] = row[c]
+                names.append(f":{key}")
+            tuples.append("(" + ", ".join(names) + ")")
+        conn.execute(text(f"INSERT INTO {table} ({cols}) VALUES " + ", ".join(tuples)), params)
+
+
 def load_funnel_bytes(engine: Engine, leads_bytes: bytes, deals_bytes: bytes, source: str) -> dict[str, Any]:
     leads = _read(leads_bytes, "leads file", LEADS_COLUMNS)
     deals = _read(deals_bytes, "closed deals file", DEALS_COLUMNS)
@@ -80,20 +100,12 @@ def load_funnel_bytes(engine: Engine, leads_bytes: bytes, deals_bytes: bytes, so
     with engine.begin() as conn:
         conn.execute(text("DELETE FROM closed_deals"))
         conn.execute(text("DELETE FROM marketing_leads"))
-        conn.execute(
-            text("INSERT INTO marketing_leads (mql_id, first_contact_date, landing_page_id, origin) "
-                 "VALUES (:mql_id, :first_contact_date, :landing_page_id, :origin)"),
-            _clean(leads),
-        )
-        conn.execute(
-            text("INSERT INTO closed_deals (mql_id, seller_id, sdr_id, sr_id, won_date, business_segment, "
-                 "lead_type, lead_behaviour_profile, has_company, has_gtin, average_stock, business_type, "
-                 "declared_product_catalog_size, declared_monthly_revenue) VALUES (:mql_id, :seller_id, "
-                 ":sdr_id, :sr_id, :won_date, :business_segment, :lead_type, :lead_behaviour_profile, "
-                 ":has_company, :has_gtin, :average_stock, :business_type, :declared_product_catalog_size, "
-                 ":declared_monthly_revenue)"),
-            _clean(deals),
-        )
+        _bulk_insert(conn, "marketing_leads",
+                     ["mql_id", "first_contact_date", "landing_page_id", "origin"], _clean(leads))
+        _bulk_insert(conn, "closed_deals",
+                     ["mql_id", "seller_id", "sdr_id", "sr_id", "won_date", "business_segment", "lead_type",
+                      "lead_behaviour_profile", "has_company", "has_gtin", "average_stock", "business_type",
+                      "declared_product_catalog_size", "declared_monthly_revenue"], _clean(deals))
         n_leads = conn.execute(text("SELECT COUNT(*) FROM marketing_leads")).scalar_one()
         n_deals = conn.execute(text("SELECT COUNT(*) FROM closed_deals")).scalar_one()
         if n_leads != len(leads) or n_deals != len(deals):
