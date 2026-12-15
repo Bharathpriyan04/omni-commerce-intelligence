@@ -9,6 +9,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  Database,
+  Megaphone,
   LayoutDashboard,
   MessageSquareText,
   Package,
@@ -33,9 +35,11 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/products", label: "Product Analytics", icon: <Package className="h-4 w-4" /> },
   { to: "/delivery", label: "Delivery Analytics", icon: <Truck className="h-4 w-4" /> },
   { to: "/reviews", label: "Customer Reviews", icon: <MessageSquareText className="h-4 w-4" /> },
+  { to: "/marketing", label: "Marketing Funnel", icon: <Megaphone className="h-4 w-4" /> },
   { to: "/ml-predictions", label: "ML Predictions", icon: <BrainCircuit className="h-4 w-4" /> },
   { to: "/model-performance", label: "Model Performance", icon: <Award className="h-4 w-4" /> },
   { to: "/insights", label: "Data Insights", icon: <Sparkles className="h-4 w-4" /> },
+  { to: "/data", label: "Data & Quality", icon: <Database className="h-4 w-4" /> },
   { to: "/about", label: "About Project", icon: <BookOpen className="h-4 w-4" /> },
 ];
 

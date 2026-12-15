@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import joblib
 import numpy as np
@@ -49,8 +49,15 @@ class Phase5EdaAndMlTests(unittest.TestCase):
         self.assertEqual(summary["sales_kpis"]["total_delivered_orders"], 96478)
         self.assertGreater(summary["sales_kpis"]["total_revenue_payments_brl"], 15_000_000.0)
         # Ensure charts exist
+        # Chart paths are stored relative to reports/. Older summaries stored absolute
+        # Windows paths (e.g. D:\...\reports\visualizations\eda\x.html), so resolve both forms.
         for chart_path in summary["charts"].values():
-            self.assertTrue(Path(chart_path).exists(), msg=chart_path)
+            win_parts = PureWindowsPath(chart_path).parts
+            if "visualizations" in win_parts:
+                rel = Path(*win_parts[win_parts.index("visualizations"):])
+            else:
+                rel = Path(chart_path)
+            self.assertTrue((settings.reports_dir / rel).exists(), msg=chart_path)
 
     def test_rfm_calculations_and_segmentation_model_load_predict(self) -> None:
         rfm_df, ref_dt = compute_rfm_dataframe(sa_engine=engine)

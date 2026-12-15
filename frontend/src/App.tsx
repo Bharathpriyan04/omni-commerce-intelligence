@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
 import { ChartSkeleton, SkeletonBlock } from "./components/ui/StateNotice";
+import { AuthProvider } from "./context/AuthContext";
 import { FilterProvider } from "./context/FilterContext";
 
 const OverviewPage = lazy(() => import("./pages/OverviewPage").then((m) => ({ default: m.OverviewPage })));
@@ -23,6 +24,9 @@ const DeliveryAnalyticsPage = lazy(() =>
 const CustomerReviewsPage = lazy(() =>
   import("./pages/CustomerReviewsPage").then((m) => ({ default: m.CustomerReviewsPage }))
 );
+const MarketingFunnelPage = lazy(() =>
+  import("./pages/MarketingFunnelPage").then((m) => ({ default: m.MarketingFunnelPage }))
+);
 const MLPredictionsPage = lazy(() =>
   import("./pages/MLPredictionsPage").then((m) => ({ default: m.MLPredictionsPage }))
 );
@@ -31,6 +35,9 @@ const ModelPerformancePage = lazy(() =>
 );
 const DataInsightsPage = lazy(() =>
   import("./pages/DataInsightsPage").then((m) => ({ default: m.DataInsightsPage }))
+);
+const DataManagementPage = lazy(() =>
+  import("./pages/DataManagementPage").then((m) => ({ default: m.DataManagementPage }))
 );
 const AboutProjectPage = lazy(() =>
   import("./pages/AboutProjectPage").then((m) => ({ default: m.AboutProjectPage }))
@@ -44,9 +51,11 @@ const ROUTE_META: Record<string, { title: string; showFilters: boolean }> = {
   "/products": { title: "Product Analytics", showFilters: true },
   "/delivery": { title: "Delivery Analytics", showFilters: true },
   "/reviews": { title: "Customer Reviews", showFilters: true },
+  "/marketing": { title: "Marketing Funnel", showFilters: false },
   "/ml-predictions": { title: "ML Predictions", showFilters: false },
   "/model-performance": { title: "Model Performance", showFilters: false },
   "/insights": { title: "Data Insights", showFilters: true },
+  "/data": { title: "Data & Quality", showFilters: false },
   "/about": { title: "About Project", showFilters: false },
 };
 
@@ -76,9 +85,11 @@ const AppShell: React.FC = () => {
           <Route path="/products" element={<ProductAnalyticsPage />} />
           <Route path="/delivery" element={<DeliveryAnalyticsPage />} />
           <Route path="/reviews" element={<CustomerReviewsPage />} />
+          <Route path="/marketing" element={<MarketingFunnelPage />} />
           <Route path="/ml-predictions" element={<MLPredictionsPage />} />
           <Route path="/model-performance" element={<ModelPerformancePage />} />
           <Route path="/insights" element={<DataInsightsPage />} />
+          <Route path="/data" element={<DataManagementPage />} />
           <Route path="/about" element={<AboutProjectPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -89,9 +100,11 @@ const AppShell: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <FilterProvider>
-      <AppShell />
-    </FilterProvider>
+    <AuthProvider>
+      <FilterProvider>
+        <AppShell />
+      </FilterProvider>
+    </AuthProvider>
   );
 };
 

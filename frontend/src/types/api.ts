@@ -327,3 +327,80 @@ export interface ModelsListResponse {
   total_models: number;
   models: ModelRegistryItem[];
 }
+
+export interface FunnelOriginRow {
+  origin: string;
+  leads: number;
+  closed_deals: number;
+  conversion_pct: number | null;
+}
+export interface FunnelSegmentRow {
+  business_segment: string;
+  closed_deals: number;
+  deals_with_declared_revenue: number;
+  median_declared_monthly_revenue: number | null;
+}
+export interface FunnelMonthRow {
+  month: string;
+  leads: number;
+  closed_deals: number;
+}
+export interface FunnelResponse {
+  total_leads: number;
+  total_closed_deals: number;
+  overall_conversion_pct: number | null;
+  days_to_close_median: number | null;
+  days_to_close_mean: number | null;
+  deals_with_valid_close_time: number;
+  deals_excluded_negative_close_time: number;
+  by_origin: FunnelOriginRow[];
+  by_segment: FunnelSegmentRow[];
+  monthly: FunnelMonthRow[];
+  marketplace_link: {
+    closed_deal_sellers: number;
+    sellers_found_in_marketplace: number;
+    coverage_pct: number | null;
+    delivered_item_revenue_of_matched_sellers: number | null;
+  };
+  notes: string[];
+}
+
+export interface KpiCheck {
+  metric: string;
+  dashboard_value: number | null;
+  independent_value: number | null;
+  tolerance: number;
+  status: "pass" | "fail" | "unavailable";
+  source_tables: string[];
+  calculation: string;
+  detail: string | null;
+}
+export interface KpiAuditReport {
+  generated_at: string;
+  overall_status: "pass" | "fail" | "unavailable";
+  passed: number;
+  failed: number;
+  unavailable: number;
+  materialized_view_fresh: boolean;
+  materialized_view_detail: string;
+  checks: KpiCheck[];
+}
+export interface ImportRecord {
+  id: number;
+  dataset_source: string;
+  imported_at: string;
+  status: string;
+  total_raw_records: number;
+  total_cleaned_records: number;
+  records_removed: number;
+}
+export interface DataStatus {
+  table_counts: Record<string, number>;
+  materialized_view_rows: number | null;
+  imports: ImportRecord[];
+}
+export interface AuthStatus {
+  auth_configured: boolean;
+  authenticated: boolean;
+  username: string | null;
+}

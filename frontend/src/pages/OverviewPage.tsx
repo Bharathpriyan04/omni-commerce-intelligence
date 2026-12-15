@@ -30,6 +30,7 @@ import {
   fetchDashboardSummary,
   fetchSalesOverview,
 } from "../api/client";
+import { ExportMenu } from "../components/ui/ExportMenu";
 import { ChartCard } from "../components/ui/ChartCard";
 import { KpiCard } from "../components/ui/KpiCard";
 import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
@@ -124,6 +125,9 @@ export const OverviewPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <ExportMenu dataset="kpis" label="KPI summary" params={cleanFilterParams(filters)} />
+      </div>
       {summaryQ.error && <ErrorBanner message={summaryQ.error} onRetry={summaryQ.refetch} />}
 
       {d?.filters.revenue_note && (

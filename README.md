@@ -21,7 +21,7 @@ E-commerce marketplaces accumulate large volumes of fragmented transactional rec
 
 - **Data Engineering Pipeline:** Automated ZIP extraction, encoding/delimiter detection, outlier-filtered geolocation centroids (`1,000,163` → `19,015` zip prefixes), resolution of 2 unmapped categories, composite review keying `(review_id, order_id)`, and idempotent `COPY` + `ON CONFLICT DO NOTHING` PostgreSQL loading.
 - **PostgreSQL Optimization:** Normalized 12-table Alembic schema plus indexed materialized view `mv_order_fact_summary` (`99,441` rows) and `120s` TTL cache reducing cold `dashboard_summary` latency from `5,545.12 ms` to `815.60 ms` (`0.08 ms` warm).
-- **11-Page React SaaS Dashboard:** Collapsible dark-navy sidebar, light analytical workspace, BRL (`R$`) formatting, Recharts visualizations, sortable/paginated tables, and responsive Desktop/Laptop/Tablet/Mobile layouts.
+- **13-Page React Dashboard (light and dark themes):** Collapsible dark-navy sidebar, theme toggle, 3D (React Three Fiber) views with 2D table alternatives, CSV/Excel/PDF exports, BRL (`R$`) formatting, Recharts visualizations, sortable/paginated tables, and responsive Desktop/Laptop/Tablet/Mobile layouts.
 - **Honest Machine Learning Integration:** Saved Joblib pipelines served through FastAPI `/api/ml/*` endpoints without retraining on requests or exposing filesystem paths.
 
 ---
@@ -79,7 +79,9 @@ For full diagrams, see [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md
 ## 7. Backend API & Frontend Modules
 
 * **API Endpoints (`/api`):** `/api/health`, `/api/dashboard/summary`, `/api/sales/overview`, `/api/customers/overview`, `/api/products/overview`, `/api/delivery/overview`, `/api/reviews/overview`, `/api/segmentation/summary`, `/api/ml/forecast`, `/api/ml/segments`, `POST /api/ml/inactivity/predict`, `/api/ml/models`, plus Swagger at `/docs`.
-* **11 Frontend Pages:**
+* **Added endpoints:** `/api/audit/kpis` (KPI reconciliation against independent SQL), `/api/marketing/funnel`, `/api/data/status`, `/api/export/{kpis|monthly-sales|category-revenue|state-revenue|marketing-origin|kpi-audit}.{csv|xlsx|pdf}`, and admin-only `POST /api/auth/login`, `POST /api/data/refresh`, `POST /api/data/upload/marketing-funnel`.
+* **Security model:** dashboards are public and read-only. Admin actions need a bearer token from `/api/auth/login` (bcrypt hash + signed JWT, per-IP rate limiting, locked unless `APP_SECRET_KEY` (32+ chars) and `ADMIN_PASSWORD_HASH` are set). CORS is limited to configured origins and GET/POST/OPTIONS.
+* **13 Frontend Pages:**
   1. Overview (`/`)
   2. Sales Analytics (`/sales`)
   3. Customer Intelligence (`/customers`)
@@ -90,7 +92,9 @@ For full diagrams, see [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md
   8. ML Predictions (`/ml-predictions`)
   9. Model Performance (`/model-performance`)
   10. Data Insights (`/insights`)
-  11. About Project (`/about`)
+  11. Marketing Funnel (`/marketing`)
+  12. Data & Quality (`/data`) - KPI reconciliation, row counts, import history, admin tools
+  13. About Project (`/about`)
 
 ---
 
@@ -144,13 +148,17 @@ docker compose exec backend python app/utils/register_existing_models.py
 ## 10. Testing Instructions
 
 ```bash
-# Backend tests (29 tests: schema, cleaning, loader, ML, FastAPI TestClient)
+# Backend tests (need the loaded database; 2 known failures expect 99,224 reviews, the data has 100,000)
 cd backend && pytest -v
 
-# Frontend TypeScript + production build + Vitest (5 tests)
+# Frontend TypeScript + production build + Vitest (13 tests)
 cd frontend && npm run build && npm test
 
-# End-to-end Playwright browser & responsive suite (requires Chrome & dependencies)
+# Cross-platform end-to-end suite (starts API + preview itself; see header of the file)
+VITE_API_BASE_URL=http://127.0.0.1:8012 npm --prefix frontend run build
+python tests/e2e_stack.py
+
+# Original Windows-only suite (hard-coded to the first dataset snapshot)
 python tests/e2e_playwright.py
 ```
 

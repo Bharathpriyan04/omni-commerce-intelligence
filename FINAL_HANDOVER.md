@@ -90,3 +90,13 @@ python tests/e2e_playwright.py
 - **Docker Runtime Verification Pending:** Docker Engine / Docker Desktop is not installed on the current Windows development host; therefore `docker compose build` and `docker compose up -d` must be executed and verified on a Docker-enabled machine.
 - **Static Dataset & Proxy Constraints:** See [docs/PROJECT_LIMITATIONS.md](docs/PROJECT_LIMITATIONS.md) for historical scope, revenue-vs-profit boundaries, and inactivity-proxy caveats.
 - **Screenshots:** Visual screenshots can be captured manually from the live dashboard at `http://127.0.0.1:5173` for final slide decks or README embeds.
+
+---
+
+## Update 2026-12-13 (branch `claude/project-audit-2026-12-09`)
+
+Added since the original handover: KPI audit endpoint and Data & Quality page, marketing funnel dataset and page, CSV/Excel/PDF exports, admin login with rate limiting, protected data refresh and funnel upload with import history, dark theme, 3D views (monthly, category, state, segments) with 2D fallbacks, pinned dependencies, CI workflow, Vercel config, `tests/e2e_stack.py`.
+
+Verified locally (real Postgres with the Olist data, headless Chromium): backend tests, frontend build and 13 unit tests, the 28-check browser suite. Not verified: any hosted deployment (Render, Vercel, Supabase data), the GitHub Actions run itself.
+
+Open items that need the owner: load data into Supabase (`docs/SUPABASE_SETUP.md`), set `ADMIN_PASSWORD_HASH` and `DATABASE_URL` on the API host, sign in to Render/Vercel to deploy, optionally supply the official 99,224-row reviews file, and keep Olist's CC BY-NC-SA 4.0 licence in mind for non-commercial use.

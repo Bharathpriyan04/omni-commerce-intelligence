@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { Layers, PieChart as PieIcon, Users } from "lucide-react";
 import { fetchSegmentationSummary } from "../api/client";
+import { Segments3DPanel } from "../components/three/Segments3DPanel";
 import { ChartCard } from "../components/ui/ChartCard";
 import { DataTable, type ColumnDef } from "../components/ui/DataTable";
 import { KpiCard } from "../components/ui/KpiCard";
@@ -83,6 +84,14 @@ export const CustomerSegmentationPage: React.FC = () => {
           loading={segQ.loading}
         />
       </div>
+
+      <Segments3DPanel
+        segments={data?.segments || []}
+        colors={SEGMENT_COLORS}
+        loading={segQ.loading}
+        error={segQ.error}
+        onRetry={segQ.refetch}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard

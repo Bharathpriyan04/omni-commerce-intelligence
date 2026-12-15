@@ -18,7 +18,9 @@ import {
 } from "recharts";
 import { DollarSign, ShoppingBag, TrendingUp } from "lucide-react";
 import { cleanFilterParams, fetchSalesOverview } from "../api/client";
+import { Bars3DPanel } from "../components/three/Bars3DPanel";
 import { ChartCard } from "../components/ui/ChartCard";
+import { ExportMenu } from "../components/ui/ExportMenu";
 import { KpiCard } from "../components/ui/KpiCard";
 import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
 import { useGlobalFilters } from "../context/FilterContext";
@@ -47,6 +49,11 @@ export const SalesAnalyticsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap justify-end gap-x-5 gap-y-2">
+        <ExportMenu dataset="monthly-sales" label="Monthly sales" params={cleanFilterParams(filters)} />
+        <ExportMenu dataset="category-revenue" label="Categories" params={cleanFilterParams(filters)} />
+        <ExportMenu dataset="state-revenue" label="States" params={cleanFilterParams(filters)} />
+      </div>
       {salesQ.error && <ErrorBanner message={salesQ.error} onRetry={salesQ.refetch} />}
       {s?.filters.revenue_note && (
         <InfoCallout title="Sales Aggregation Basis">{s.filters.revenue_note}</InfoCallout>
@@ -75,6 +82,40 @@ export const SalesAnalyticsPage: React.FC = () => {
           loading={salesQ.loading}
         />
       </div>
+
+      <Bars3DPanel
+        title="Monthly Revenue Skyline (3D)"
+        subtitle="One tower per month; height is that month's real completed-order revenue (BRL)"
+        rows={(s?.monthly_sales || []).map((m) => ({
+          id: m.year_month,
+          label: m.year_month,
+          value: m.revenue,
+          detail: `${formatNumber(m.orders_count)} orders`,
+        }))}
+        formatValue={formatBRL}
+        valueLabel="monthly revenue (BRL)"
+        layout="line"
+        loading={salesQ.loading}
+        error={salesQ.error}
+        onRetry={salesQ.refetch}
+      />
+
+      <Bars3DPanel
+        title="State Revenue Towers (3D)"
+        subtitle="One tower per Brazilian state (top 15); height is that state's real completed-order revenue (BRL)"
+        rows={(s?.state_revenue || []).slice(0, 15).map((st) => ({
+          id: st.state,
+          label: st.state,
+          value: st.revenue,
+          detail: `${formatNumber(st.orders_count)} orders · ${formatNumber(st.unique_customers)} customers`,
+        }))}
+        formatValue={formatBRL}
+        valueLabel="state revenue (BRL)"
+        layout="grid"
+        loading={salesQ.loading}
+        error={salesQ.error}
+        onRetry={salesQ.refetch}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard

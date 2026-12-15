@@ -28,7 +28,12 @@ from app.database import engine  # noqa: E402
 def _save_plotly(fig: go.Figure, path: Path) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.write_html(str(path), include_plotlyjs="cdn")
-    return str(path)
+    # Return a portable path relative to the reports directory (never an absolute,
+    # machine-specific path such as D:\...), e.g. "visualizations/eda/monthly_revenue_trend.html".
+    parts = path.parts
+    if "visualizations" in parts:
+        return Path(*parts[parts.index("visualizations"):]).as_posix()
+    return path.name
 
 
 def run_eda(report_dir: Path, sa_engine=engine) -> dict[str, Any]:

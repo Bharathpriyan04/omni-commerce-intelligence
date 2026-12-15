@@ -10,6 +10,7 @@ import {
 } from "recharts";
 import { Box, DollarSign, Package, Search } from "lucide-react";
 import { cleanFilterParams, fetchProductsOverview } from "../api/client";
+import { Bars3DPanel } from "../components/three/Bars3DPanel";
 import { ChartCard } from "../components/ui/ChartCard";
 import { DataTable, type ColumnDef } from "../components/ui/DataTable";
 import { KpiCard } from "../components/ui/KpiCard";
@@ -95,6 +96,23 @@ export const ProductAnalyticsPage: React.FC = () => {
           loading={prodQ.loading}
         />
       </div>
+
+      <Bars3DPanel
+        title="Category Revenue Towers (3D)"
+        subtitle="Top 12 categories; tower height is the category's real revenue (BRL)"
+        rows={topCategories.map((c) => ({
+          id: c.category,
+          label: c.label,
+          value: c.revenue,
+          detail: `${formatNumber(c.items_sold)} items · ${formatNumber(c.orders_count)} orders`,
+        }))}
+        formatValue={formatBRL}
+        valueLabel="item revenue (BRL)"
+        layout="grid"
+        loading={prodQ.loading}
+        error={prodQ.error}
+        onRetry={prodQ.refetch}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <ChartCard
