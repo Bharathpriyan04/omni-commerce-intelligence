@@ -109,6 +109,25 @@ function setupDefaultMocks() {
     pagination: { page: 1, page_size: 15, total_items: 93358, total_pages: 6224 },
     customers: [],
   });
+  mockedClient.fetchProductsOverview.mockResolvedValue({
+    filters: SAMPLE_FILTERS,
+    total_distinct_products: 32216,
+    total_units_sold: 110197,
+    total_product_revenue: 13221498.11,
+    category_performance: [{ category: "health_beauty", items_sold: 9465, orders_count: 8600, revenue: 1233131.72, avg_price: 130.28 }],
+    pagination: { page: 1, page_size: 5, total_items: 32216, total_pages: 6444 },
+    products: [
+      {
+        product_id: "prod_top_001_sample",
+        category: "health_beauty",
+        units_sold: 480,
+        orders_count: 440,
+        total_revenue: 63885.0,
+        avg_price: 133.09,
+        avg_review_score: 4.35,
+      },
+    ],
+  });
   mockedClient.fetchMlForecast.mockResolvedValue({
     model_name: "sales_forecasting_daily_revenue",
     model_type: "Random Forest Regressor",
@@ -213,7 +232,7 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
       },
       { timeout: 10000 }
     );
-  });
+  }, 15000);
 
   it("applies state filter and passes it to backend API calls", async () => {
     render(
@@ -325,5 +344,37 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /switch to light theme/i }));
     expect(document.documentElement.classList.contains("dark")).toBe(false);
+  });
+
+  it("displays explicit data-import guidance when connected database has zero records", async () => {
+    mockedClient.fetchDashboardSummary.mockResolvedValueOnce({
+      filters: SAMPLE_FILTERS,
+      total_revenue: 0,
+      total_orders: 0,
+      total_all_status_orders: 0,
+      total_customers: 0,
+      average_order_value: 0,
+      average_review_score: null,
+      delivery_performance: {
+        evaluated_orders: 0,
+        avg_delivery_days: null,
+        median_delivery_days: null,
+        avg_estimated_days: null,
+        late_orders_count: 0,
+        late_delivery_pct: null,
+      },
+      available_categories: [],
+      available_states: [],
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("No Imported Records Found in Database")).toBeInTheDocument();
+    });
   });
 });

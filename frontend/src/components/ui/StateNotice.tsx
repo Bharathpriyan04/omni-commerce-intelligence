@@ -85,3 +85,15 @@ export const InfoCallout: React.FC<{
     </div>
   );
 };
+
+export const EmptyDatabaseCallout: React.FC<{ context?: string }> = ({
+  context = "analytics records",
+}) => (
+  <InfoCallout title="No Imported Records Found in Database" tone="amber">
+    The connected PostgreSQL database schema is ready, but it currently contains <strong>0</strong>{" "}
+    {context}. Metric values of <code>R$ 0.00</code> or <code>0</code> reflect an empty database rather
+    than calculated activity. Import the processed Olist dataset by running{" "}
+    <code>cd backend &amp;&amp; python app/utils/seed_database.py</code> against your{" "}
+    <code>DATABASE_URL</code>, then refresh this page.
+  </InfoCallout>
+);

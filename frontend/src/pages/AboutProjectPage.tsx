@@ -25,7 +25,7 @@ export const AboutProjectPage: React.FC = () => {
           <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
             <li><strong>Frontend:</strong> React 18, TypeScript, Vite, Tailwind CSS, Recharts, Axios, Lucide Icons</li>
             <li><strong>Backend:</strong> Python FastAPI, Pydantic v2, SQLAlchemy 2, Alembic</li>
-            <li><strong>Database:</strong> PostgreSQL 19 (12 normalized tables with FK & index integrity)</li>
+            <li><strong>Database:</strong> PostgreSQL (12 normalized tables with FK & index integrity)</li>
             <li><strong>Machine Learning:</strong> Scikit-learn (K-Means RFM, Random Forest Forecasting, Balanced Logistic Regression), Pandas, NumPy, Joblib</li>
           </ul>
         </section>

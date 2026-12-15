@@ -28,12 +28,13 @@ import {
   cleanFilterParams,
   fetchCustomersOverview,
   fetchDashboardSummary,
+  fetchProductsOverview,
   fetchSalesOverview,
 } from "../api/client";
 import { ExportMenu } from "../components/ui/ExportMenu";
 import { ChartCard } from "../components/ui/ChartCard";
 import { KpiCard } from "../components/ui/KpiCard";
-import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
+import { EmptyDatabaseCallout, ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
 import { useGlobalFilters } from "../context/FilterContext";
 import { useApiQuery } from "../hooks/useApiQuery";
 import {
@@ -58,6 +59,9 @@ export const OverviewPage: React.FC = () => {
   );
   const custQ = useApiQuery(`customers:${filterKey}:p1:s5:`, (sig) =>
     fetchCustomersOverview(filters, 1, 5, "", sig)
+  );
+  const prodQ = useApiQuery(`products:${filterKey}:p1:s5:revenue:`, (sig) =>
+    fetchProductsOverview(filters, 1, 5, "revenue", "", sig)
   );
 
   useEffect(() => {
@@ -122,6 +126,25 @@ export const OverviewPage: React.FC = () => {
   }, [summaryQ.data, salesQ.data, custQ.data]);
 
   const d = summaryQ.data;
+  const hasActiveFilters = filterKey !== "{}";
+  const isUnseededDb = !summaryQ.loading && !summaryQ.error && d !== null && d.total_all_status_orders === 0 && !hasActiveFilters;
+
+  const lifecycleCounts = useMemo(() => {
+    const dist = salesQ.data?.order_status_distribution || [];
+    let completed = 0;
+    let pending = 0;
+    let canceled = 0;
+    for (const row of dist) {
+      if (row.order_status === "delivered") {
+        completed += row.orders_count;
+      } else if (row.order_status === "canceled" || row.order_status === "unavailable") {
+        canceled += row.orders_count;
+      } else {
+        pending += row.orders_count;
+      }
+    }
+    return { completed, pending, canceled };
+  }, [salesQ.data]);
 
   return (
     <div className="space-y-6">
@@ -130,7 +153,9 @@ export const OverviewPage: React.FC = () => {
       </div>
       {summaryQ.error && <ErrorBanner message={summaryQ.error} onRetry={summaryQ.refetch} />}
 
-      {d?.filters.revenue_note && (
+      {isUnseededDb && <EmptyDatabaseCallout context="orders or transactions" />}
+
+      {d?.filters.revenue_note && !isUnseededDb && (
         <InfoCallout title="Revenue & Order Scope" tone="blue">
           {d.filters.revenue_note} Showing {formatNumber(d.total_orders)} recognized orders out of{" "}
           {formatNumber(d.total_all_status_orders)} matching orders across all statuses.
@@ -191,6 +216,43 @@ export const OverviewPage: React.FC = () => {
           accentColor="amber"
           loading={summaryQ.loading}
         />
+      </div>
+
+      {/* Order Lifecycle Status Strip & Top Products */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Completed (Delivered)</p>
+            <p className="mt-1 text-lg font-bold text-emerald-700 tabular-nums">
+              {salesQ.data ? `${formatNumber(lifecycleCounts.completed)} orders` : "—"}
+            </p>
+          </div>
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            Recognized Revenue
+          </span>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Pending / In-Transit</p>
+            <p className="mt-1 text-lg font-bold text-blue-700 tabular-nums">
+              {salesQ.data ? `${formatNumber(lifecycleCounts.pending)} orders` : "—"}
+            </p>
+          </div>
+          <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
+            Shipped / Processing
+          </span>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Cancelled / Unavailable</p>
+            <p className="mt-1 text-lg font-bold text-rose-700 tabular-nums">
+              {salesQ.data ? `${formatNumber(lifecycleCounts.canceled)} orders` : "—"}
+            </p>
+          </div>
+          <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700">
+            Excluded from Sales
+          </span>
+        </div>
       </div>
 
       {/* Revenue Trends */}
@@ -348,14 +410,57 @@ export const OverviewPage: React.FC = () => {
         </ChartCard>
       </div>
 
-      {/* Live Calculated Business Insights */}
+      {/* Top-Selling Products & Live Calculated Business Insights */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 className="text-sm font-semibold text-slate-900">Top-Selling Products by Revenue</h3>
+        <p className="text-xs text-slate-500 mt-0.5 mb-3">
+          Leading SKUs from PostgreSQL order items under the active filters.
+        </p>
+        {prodQ.loading ? (
+          <p className="text-xs text-slate-500">Loading top products...</p>
+        ) : (prodQ.data?.products.length ?? 0) === 0 ? (
+          <p className="text-xs text-slate-500">No product sales records available for the current filters.</p>
+        ) : (
+          <div className="overflow-x-auto rounded-lg border border-slate-200">
+            <table className="min-w-full divide-y divide-slate-200 text-xs">
+              <thead className="bg-slate-50">
+                <tr>
+                  <th className="px-3 py-2 text-left font-semibold text-slate-600">Product ID</th>
+                  <th className="px-3 py-2 text-left font-semibold text-slate-600">Category</th>
+                  <th className="px-3 py-2 text-right font-semibold text-slate-600">Units Sold</th>
+                  <th className="px-3 py-2 text-right font-semibold text-slate-600">Item Revenue</th>
+                  <th className="px-3 py-2 text-right font-semibold text-slate-600">Avg Review</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(prodQ.data?.products || []).map((row) => (
+                  <tr key={row.product_id} className="hover:bg-slate-50">
+                    <td className="px-3 py-2 font-mono text-slate-700">{row.product_id.slice(0, 14)}…</td>
+                    <td className="px-3 py-2 text-slate-700">{formatCategoryLabel(row.category)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{formatNumber(row.units_sold)}</td>
+                    <td className="px-3 py-2 text-right font-medium tabular-nums">{formatBRL(row.total_revenue)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {row.avg_review_score != null ? `${row.avg_review_score.toFixed(2)} ★` : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h3 className="text-sm font-semibold text-slate-900">Computed Executive Insights</h3>
         <p className="text-xs text-slate-500 mt-0.5 mb-4">
           Derived directly from live PostgreSQL queries for your active filter selection.
         </p>
         {insights.length === 0 ? (
-          <p className="text-xs text-slate-500">Loading computed insights...</p>
+          <p className="text-xs text-slate-500">
+            {summaryQ.loading || salesQ.loading || custQ.loading
+              ? "Loading computed insights..."
+              : "No order records matched the active filters to compute executive insights."}
+          </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             {insights.map((ins) => (

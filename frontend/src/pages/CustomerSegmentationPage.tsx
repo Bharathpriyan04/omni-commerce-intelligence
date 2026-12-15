@@ -18,7 +18,7 @@ import { Segments3DPanel } from "../components/three/Segments3DPanel";
 import { ChartCard } from "../components/ui/ChartCard";
 import { DataTable, type ColumnDef } from "../components/ui/DataTable";
 import { KpiCard } from "../components/ui/KpiCard";
-import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
+import { ErrorBanner, InfoCallout, EmptyDatabaseCallout } from "../components/ui/StateNotice";
 import { useApiQuery } from "../hooks/useApiQuery";
 import type { SegmentProfilePoint } from "../types/api";
 import { formatBRL, formatNumber, formatPercent, formatShortDate } from "../utils/formatters";
@@ -48,6 +48,10 @@ export const CustomerSegmentationPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {segQ.error && <ErrorBanner message={segQ.error} onRetry={segQ.refetch} />}
+
+      {!segQ.loading && data && data.customers_clustered === 0 && (
+        <EmptyDatabaseCallout context="delivered customer orders to cluster" />
+      )}
 
       {data && (
         <InfoCallout title="RFM + K-Means Segmentation Model" tone="emerald">

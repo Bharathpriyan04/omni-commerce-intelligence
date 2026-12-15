@@ -16,7 +16,7 @@ from app.config import get_settings  # noqa: E402
 from app.database import engine  # noqa: E402
 
 
-def register_existing_models_if_missing() -> dict[str, str]:
+def register_existing_models_if_missing(sa_engine=engine) -> dict[str, str]:
     """Ensure the 3 saved Joblib models are registered in model_metrics on a fresh database."""
     settings = get_settings()
     report_dir = settings.reports_dir
@@ -41,7 +41,7 @@ def register_existing_models_if_missing() -> dict[str, str]:
     ]
 
     status_map: dict[str, str] = {}
-    with engine.begin() as conn:
+    with sa_engine.begin() as conn:
         for model_name, joblib_name, summary_name in specs:
             existing = conn.execute(
                 text("SELECT COUNT(*) FROM model_metrics WHERE model_name = :m AND is_active = TRUE"),

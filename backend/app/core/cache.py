@@ -38,13 +38,19 @@ class TTLCache:
         with self._lock:
             self._store.clear()
 
-    def get_or_compute(self, key: str, fn: Callable[[], T], use_cache: bool = True) -> T:
+    def get_or_compute(
+        self,
+        key: str,
+        fn: Callable[[], T],
+        use_cache: bool = True,
+        cache_if: Callable[[T], bool] | None = None,
+    ) -> T:
         if use_cache:
             cached = self.get(key)
             if cached is not None:
                 return cached
         val = fn()
-        if use_cache:
+        if use_cache and (cache_if is None or cache_if(val)):
             self.set(key, val)
         return val
 

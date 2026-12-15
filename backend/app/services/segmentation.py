@@ -51,6 +51,13 @@ def compute_rfm_dataframe(sa_engine=engine) -> tuple[pd.DataFrame, datetime]:
             conn,
         )
 
+    if df.empty:
+        empty = df.copy()
+        empty["last_purchase_ts"] = pd.to_datetime(empty["last_purchase_ts"], utc=True)
+        empty["recency_days"] = pd.Series(dtype=float)
+        empty["monetary"] = pd.Series(dtype=float)
+        return empty, datetime.now(timezone.utc)
+
     df["last_purchase_ts"] = pd.to_datetime(df["last_purchase_ts"], utc=True)
     max_ts = df["last_purchase_ts"].max().to_pydatetime()
     reference_date = max_ts + timedelta(days=1)
@@ -128,6 +135,11 @@ def _assign_segment_labels(summary_df: pd.DataFrame) -> dict[int, str]:
 
 def predict_customer_segment(rfm_records: pd.DataFrame, model_bundle: dict[str, Any]) -> pd.DataFrame:
     """Predict segment IDs and labels for new/existing customer RFM rows using a saved bundle."""
+    if rfm_records.empty:
+        out = rfm_records.copy()
+        out["cluster_id"] = pd.Series(dtype=int)
+        out["segment_label"] = pd.Series(dtype=str)
+        return out
     X_raw, _ = _prepare_rfm_features(rfm_records, clip_bounds=model_bundle["clip_bounds"])
     X_scaled = model_bundle["scaler"].transform(X_raw)
     cluster_ids = model_bundle["kmeans"].predict(X_scaled)

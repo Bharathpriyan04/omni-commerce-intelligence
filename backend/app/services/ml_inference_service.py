@@ -115,6 +115,19 @@ class MLModelManager:
         except SQLAlchemyError as exc:
             raise DatabaseUnavailableError() from exc
 
+        if rfm_df.empty:
+            return SegmentationSummaryResponse(
+                model_name=str(bundle["model_name"]),
+                model_type=f"KMeans (k={bundle['optimal_k']})",
+                model_version=str(bundle["model_version"]),
+                trained_at=str(bundle["trained_at"]),
+                reference_date=str(bundle["reference_date"]),
+                customers_clustered=0,
+                optimal_k=int(bundle["optimal_k"]),
+                evaluation_metrics=dict(bundle.get("metrics", {})),
+                segments=[],
+            )
+
         scored = predict_customer_segment(rfm_df, bundle)
         grouped = (
             scored.groupby(["cluster_id", "segment_label"], as_index=False)
@@ -193,16 +206,25 @@ class MLModelManager:
 
     def list_registered_models(self, db: Session, include_inactive: bool = False) -> ModelsListResponse:
         where_sql = "" if include_inactive else "WHERE is_active = TRUE"
+        query_sql = f"""
+            SELECT id, model_name, model_type, model_version, dataset_cutoff,
+                   trained_at, status, is_active, metrics_json, parameters_json
+            FROM model_metrics
+            {where_sql}
+            ORDER BY id DESC
+        """
         try:
-            rows = db.execute(
-                text(f"""
-                    SELECT id, model_name, model_type, model_version, dataset_cutoff,
-                           trained_at, status, is_active, metrics_json, parameters_json
-                    FROM model_metrics
-                    {where_sql}
-                    ORDER BY id DESC
-                """)
-            ).fetchall()
+            rows = db.execute(text(query_sql)).fetchall()
+            if not rows:
+                total_existing = int(db.execute(text("SELECT COUNT(*) FROM model_metrics")).scalar_one())
+                if total_existing == 0:
+                    try:
+                        from app.utils.register_existing_models import register_existing_models_if_missing
+
+                        register_existing_models_if_missing(sa_engine=db.get_bind())
+                        rows = db.execute(text(query_sql)).fetchall()
+                    except Exception:
+                        pass
         except SQLAlchemyError as exc:
             raise DatabaseUnavailableError() from exc
 

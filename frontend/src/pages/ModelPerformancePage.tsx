@@ -13,7 +13,7 @@ import { Award, CheckCircle2, Cpu } from "lucide-react";
 import { fetchMlModels } from "../api/client";
 import { ChartCard } from "../components/ui/ChartCard";
 import { KpiCard } from "../components/ui/KpiCard";
-import { ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
+import { EmptyDatabaseCallout, EmptyState, ErrorBanner, InfoCallout } from "../components/ui/StateNotice";
 import { useApiQuery } from "../hooks/useApiQuery";
 import { formatBRL, formatShortDate } from "../utils/formatters";
 
@@ -60,6 +60,10 @@ export const ModelPerformancePage: React.FC = () => {
         All evaluation metrics below are queried directly from PostgreSQL <code>model_metrics</code> via{" "}
         <code>GET /api/ml/models</code>. Internal filesystem paths are intentionally omitted for security.
       </InfoCallout>
+
+      {!modelsQ.loading && !modelsQ.error && models.length === 0 && (
+        <EmptyDatabaseCallout context="registered ML models in model_metrics" />
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <KpiCard
@@ -148,6 +152,12 @@ export const ModelPerformancePage: React.FC = () => {
       {/* Detailed Registry Table */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h3 className="text-sm font-semibold text-slate-900 mb-3">Registered Active Models</h3>
+        {!modelsQ.loading && models.length === 0 ? (
+          <EmptyState
+            title="No Registered Models Yet"
+            description="Run the model registration or database seeding command so trained model metrics appear here."
+          />
+        ) : (
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="min-w-full divide-y divide-slate-200 text-xs">
             <thead className="bg-slate-50">
@@ -184,6 +194,7 @@ export const ModelPerformancePage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        )}
       </section>
     </div>
   );

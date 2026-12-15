@@ -5,7 +5,11 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
 
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
@@ -250,6 +254,31 @@ class FastAPIEndpointTests(unittest.TestCase):
             )
             self.assertEqual(inact.status_code, 503)
             self.assertEqual(inact.json()["error"], "model_unavailable")
+
+    def test_empty_db_segmentation_returns_200_and_cors_on_errors(self) -> None:
+        empty_rfm = pd.DataFrame(
+            columns=["customer_unique_id", "last_purchase_ts", "frequency", "monetary", "recency_days"]
+        )
+        fresh_manager = MLModelManager()
+        app.dependency_overrides[get_ml_manager] = lambda: fresh_manager
+
+        with patch("app.services.ml_inference_service.compute_rfm_dataframe", return_value=(empty_rfm, datetime.now(timezone.utc))):
+            seg_sum = self.client.get("/api/segmentation/summary")
+            self.assertEqual(seg_sum.status_code, 200)
+            self.assertEqual(seg_sum.json()["customers_clustered"], 0)
+            self.assertEqual(seg_sum.json()["segments"], [])
+
+            ml_seg = self.client.get("/api/ml/segments")
+            self.assertEqual(ml_seg.status_code, 200)
+            self.assertEqual(ml_seg.json()["customers_clustered"], 0)
+
+        err_resp = self.client.get(
+            "/api/dashboard/summary",
+            params={"start_date": "2018-06-01", "end_date": "2018-01-01"},
+            headers={"Origin": "http://localhost:5173"},
+        )
+        self.assertEqual(err_resp.status_code, 400)
+        self.assertEqual(err_resp.headers.get("access-control-allow-origin"), "http://localhost:5173")
 
 
 if __name__ == "__main__":

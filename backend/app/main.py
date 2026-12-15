@@ -43,15 +43,6 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.cors_origins,
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "Accept"],
-)
-
-
 app.add_middleware(RateLimitMiddleware)
 
 
@@ -70,6 +61,16 @@ async def structured_request_logging(request: Request, call_next):
         },
     )
     return response
+
+
+# Register CORSMiddleware last so it wraps outermost around rate-limiting/logging/routes
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
+)
 
 
 @app.exception_handler(AppError)

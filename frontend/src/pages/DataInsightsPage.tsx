@@ -8,7 +8,7 @@ import {
   fetchSalesOverview,
   fetchSegmentationSummary,
 } from "../api/client";
-import { ErrorBanner, InfoCallout, SkeletonBlock } from "../components/ui/StateNotice";
+import { EmptyState, ErrorBanner, InfoCallout, SkeletonBlock } from "../components/ui/StateNotice";
 import { useGlobalFilters } from "../context/FilterContext";
 import { useApiQuery } from "../hooks/useApiQuery";
 import { formatBRL, formatCategoryLabel, formatNumber, formatPercent } from "../utils/formatters";
@@ -104,6 +104,13 @@ export const DataInsightsPage: React.FC = () => {
             <SkeletonBlock className="h-28" />
             <SkeletonBlock className="h-28" />
           </div>
+        ) : calculatedInsights.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <EmptyState
+              title="No Historical Insights Available"
+              description="No PostgreSQL records matched the active filters. Import the dataset or widen your filters."
+            />
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {calculatedInsights.map((item) => (
@@ -133,7 +140,7 @@ export const DataInsightsPage: React.FC = () => {
               7-Day Forward Sales Projection
             </p>
             <p className="mt-2 text-lg font-bold text-slate-900">
-              {next7Sum != null ? formatBRL(next7Sum) : "Loading forecast..."}
+              {next7Sum != null ? formatBRL(next7Sum) : fcstQ.error ? "Forecast unavailable" : "Loading forecast..."}
             </p>
             <p className="mt-1 text-xs text-slate-600">
               Projected by {fcstQ.data?.model_type || "forecasting model"} (Test MAPE:{" "}

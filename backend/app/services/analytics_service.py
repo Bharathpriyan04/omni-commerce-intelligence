@@ -220,7 +220,12 @@ def get_dashboard_summary(db: Session, filters: GlobalFilterParams, use_cache: b
             available_states=states,
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.total_all_status_orders > 0,
+    )
 
 
 def get_sales_overview(db: Session, filters: GlobalFilterParams, use_cache: bool = True) -> SalesOverviewResponse:
@@ -420,7 +425,12 @@ def get_sales_overview(db: Session, filters: GlobalFilterParams, use_cache: bool
             ],
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.total_orders > 0 or len(res.order_status_distribution) > 0,
+    )
 
 
 def get_customers_overview(
@@ -604,7 +614,12 @@ def get_customers_overview(
             ],
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.total_customers > 0,
+    )
 
 
 def get_products_overview(
@@ -753,7 +768,12 @@ def get_products_overview(
             ],
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.total_units_sold > 0,
+    )
 
 
 def get_delivery_overview(db: Session, filters: GlobalFilterParams, use_cache: bool = True) -> DeliveryOverviewResponse:
@@ -870,7 +890,12 @@ def get_delivery_overview(db: Session, filters: GlobalFilterParams, use_cache: b
             ],
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.summary.evaluated_orders > 0 or len(res.order_status_distribution) > 0,
+    )
 
 
 def get_reviews_overview(db: Session, filters: GlobalFilterParams, use_cache: bool = True) -> ReviewsOverviewResponse:
@@ -986,4 +1011,9 @@ def get_reviews_overview(db: Session, filters: GlobalFilterParams, use_cache: bo
             ],
         )
 
-    return analytics_cache.get_or_compute(key, _compute, use_cache=allow_cache)
+    return analytics_cache.get_or_compute(
+        key,
+        _compute,
+        use_cache=allow_cache,
+        cache_if=lambda res: res.total_reviews > 0,
+    )

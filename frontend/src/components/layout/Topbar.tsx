@@ -7,6 +7,7 @@ import { fetchHealth } from "../../api/client";
 import { useGlobalFilters } from "../../context/FilterContext";
 import { useApiQuery } from "../../hooks/useApiQuery";
 import { formatCategoryLabel } from "../../utils/formatters";
+import type { OrderStatus } from "../../types/api";
 
 interface TopbarProps {
   pageTitle: string;
@@ -35,7 +36,7 @@ export const Topbar: React.FC<TopbarProps> = ({
   const { data: health } = useApiQuery("health", (signal) => fetchHealth(signal), 60_000);
 
   const hasActiveFilters = Boolean(
-    filters.start_date || filters.end_date || filters.category || filters.state
+    filters.start_date || filters.end_date || filters.category || filters.state || filters.order_status
   );
 
   return (
@@ -219,6 +220,28 @@ export const Topbar: React.FC<TopbarProps> = ({
                   {formatCategoryLabel(cat)}
                 </option>
               ))}
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="filter-status" className="font-medium text-slate-600">
+              Status
+            </label>
+            <select
+              id="filter-status"
+              value={filters.order_status || ""}
+              onChange={(e) => setFilters((prev) => ({ ...prev, order_status: e.target.value as OrderStatus | "" }))}
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+            >
+              <option value="">Delivered (Default)</option>
+              <option value="delivered">delivered</option>
+              <option value="shipped">shipped</option>
+              <option value="invoiced">invoiced</option>
+              <option value="processing">processing</option>
+              <option value="canceled">canceled</option>
+              <option value="unavailable">unavailable</option>
+              <option value="created">created</option>
+              <option value="approved">approved</option>
             </select>
           </div>
 

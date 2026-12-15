@@ -183,9 +183,9 @@ export const MLPredictionsPage: React.FC = () => {
         <ChartCard
           title={`Historical Daily Sales vs ${horizon}-Day Forecast (BRL)`}
           subtitle="Solid navy = historical actuals; dashed emerald = statistical forecast with 95% interval"
-          loading={forecastQ.loading}
+          loading={forecastQ.loading || salesTailQ.loading}
           error={forecastQ.error}
-          isEmpty={!forecastQ.loading && combinedForecastSeries.length === 0}
+          isEmpty={!forecastQ.loading && !salesTailQ.loading && combinedForecastSeries.length === 0}
           onRetry={forecastQ.refetch}
           heightClass="h-80"
         >

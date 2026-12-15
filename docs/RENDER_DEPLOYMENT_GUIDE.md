@@ -71,13 +71,10 @@ Render's Free Web Service plan does not provide an interactive dashboard shell, 
 2. In PowerShell on your local machine (do not save this URL into any tracked file):
    ```powershell
    cd "D:\DV Project\backend"
-   $env:DATABASE_URL = "<PASTE_RENDER_EXTERNAL_DATABASE_URL>"
-   alembic upgrade head
-   python app/services/db_loader.py
-   python app/utils/register_existing_models.py
+   $env:DATABASE_URL = "<PASTE_NEON_OR_POSTGRES_URL_WITH_SSLMODE_REQUIRE>"
+   python app/utils/seed_database.py
    ```
-   - `db_loader.py` is transactional and idempotent, refreshes `mv_order_fact_summary`, and verifies exact row counts and zero orphan foreign keys.
-   - `register_existing_models.py` registers the 3 existing `.joblib` artifacts in `model_metrics` without retraining.
+   - `seed_database.py` runs `alembic upgrade head` (non-destructively), imports all 9 CSVs transactionally with `ON CONFLICT DO NOTHING`, refreshes `mv_order_fact_summary`, registers the 3 existing `.joblib` artifacts in `model_metrics`, and verifies zero orphan foreign keys.
 3. Clear the temporary session variable afterward:
    ```powershell
    Remove-Item Env:DATABASE_URL
