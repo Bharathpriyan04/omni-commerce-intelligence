@@ -54,11 +54,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 20.18.0
-      - key: VITE_API_BASE_URL
-        fromService:
-          name: omni-commerce-api
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
+      - key: VITE_API_BASE_URL   # literal: fromService resolved empty at first build; must match the API's public URL
+        value: https://omni-commerce-api-ctk2.onrender.com
     routes:
       - type: rewrite
         source: /*
