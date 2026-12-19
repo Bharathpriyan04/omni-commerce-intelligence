@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import os
+import threading
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -12,12 +15,49 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api import api_router
 from app.config import get_settings
+from app.core.cache import analytics_cache
 from app.core.exceptions import AppError
 from app.core.logging_config import configure_logging
 from app.core.rate_limit import RateLimitMiddleware
+from app.services.ml_inference_service import get_ml_manager
 
 settings = get_settings()
 logger = configure_logging()
+
+_bootstrap_lock = threading.Lock()
+
+
+def _run_background_bootstrap() -> None:
+    """Populate an empty production DB once from verified datasets/bundle archives."""
+    if not _bootstrap_lock.acquire(blocking=False):
+        return
+    try:
+        from scripts.bootstrap_data import BUNDLE_DIR, _already_loaded, main as bootstrap_main
+
+        if not (BUNDLE_DIR / "olist_processed.tar.gz").exists():
+            return
+        if _already_loaded():
+            return
+        logger.info("auto_bootstrap_started")
+        rc = bootstrap_main()
+        analytics_cache.clear()
+        get_ml_manager()._segmentation_summary_cache = None
+        logger.info("auto_bootstrap_finished", extra={"return_code": rc})
+    except Exception as exc:
+        logger.warning("auto_bootstrap_skipped_or_failed", extra={"error_type": type(exc).__name__})
+    finally:
+        _bootstrap_lock.release()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if (
+        settings.app_env == "production"
+        and not os.getenv("PYTEST_CURRENT_TEST")
+        and os.getenv("AUTO_BOOTSTRAP_ON_EMPTY", "true").lower() == "true"
+    ):
+        threading.Thread(target=_run_background_bootstrap, name="db-auto-bootstrap", daemon=True).start()
+    yield
 
 openapi_tags = [
     {"name": "Health", "description": "Service, database, and ML model readiness checks."},
@@ -41,6 +81,7 @@ app = FastAPI(
     openapi_tags=openapi_tags,
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan,
 )
 
 app.add_middleware(RateLimitMiddleware)

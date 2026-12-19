@@ -206,8 +206,6 @@ def verify_database_counts_and_fks(processed_dir: Path, sa_engine=engine) -> dic
         for spec in TABLE_LOAD_ORDER:
             table_name = spec["table"]
             csv_path = processed_dir / spec["csv"]
-            csv_rows = int(sum(1 for _ in pd.read_csv(csv_path, chunksize=50000, usecols=[0]) for _ in [0]))
-            # Exact CSV count
             csv_rows = int(sum(len(chunk) for chunk in pd.read_csv(csv_path, chunksize=100000, usecols=[0])))
             db_rows = int(conn.execute(text(f"SELECT COUNT(*) FROM {table_name}")).scalar_one())
             matches = csv_rows == db_rows

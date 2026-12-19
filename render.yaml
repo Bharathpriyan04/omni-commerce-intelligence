@@ -1,31 +1,21 @@
-# Render Blueprint for OMNI-COMMERCE INTELLIGENCE (free plans only).
+# Render Blueprint for OMNI-COMMERCE INTELLIGENCE (Free Tier + External Neon PostgreSQL)
 #
-#  - omni-commerce-db   : Render Postgres (free plan: 1 GB; Render deletes free databases after 30 days
-#                         unless upgraded - export or upgrade before then).
-#  - omni-commerce-api  : FastAPI. On start it applies migrations and runs scripts/bootstrap_data.py, which loads
-#                         the bundled, checksum-verified Olist data on first start only (about 20 s) and then does nothing.
-#  - omni-commerce-web  : static React build with SPA rewrite.
+#  - omni-commerce-api  : FastAPI. Applies migrations, bootstraps bundled verified Olist data
+#                         when the database is empty (~20-30s on first start), and binds $PORT.
+#  - omni-commerce-web  : Static Vite + React build with SPA rewrite.
 #
-# Free web services sleep after 15 minutes idle; the first request afterwards takes about a minute.
-# Deploys from the work branch below; change `branch` to main after the pull request is merged.
-# Admin tools (data refresh/upload) stay locked until you add ADMIN_PASSWORD_HASH in the API's environment
-# (create one with: python backend/scripts/hash_password.py).
-
-databases:
-  - name: omni-commerce-db
-    plan: free
-    region: singapore
-    databaseName: omni_commerce_db
+# Free web services sleep after 15 minutes idle; first wake-up takes ~30-60 seconds.
+# Admin tools (data refresh/upload) stay locked until you add ADMIN_PASSWORD_HASH in the API's environment.
 
 services:
   - type: web
     name: omni-commerce-api
     runtime: python
     plan: free
-    region: singapore
-    branch: claude/project-audit-2026-12-09
+    region: oregon
+    branch: main
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && alembic upgrade head && python scripts/bootstrap_data.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
@@ -36,18 +26,15 @@ services:
         generateValue: true
       - key: ADMIN_USERNAME
         value: admin
-      - key: DATABASE_URL   # Supabase session-pooler URL (IPv4); set in the Render dashboard, never committed
+      - key: CORS_ORIGINS
+        value: https://omni-commerce-web.onrender.com
+      - key: DATABASE_URL   # Neon / external PostgreSQL URL (?sslmode=require); set in Render dashboard
         sync: false
-      - key: FRONTEND_HOST
-        fromService:
-          name: omni-commerce-web
-          type: web
-          property: host
 
   - type: web
     name: omni-commerce-web
     runtime: static
-    branch: claude/project-audit-2026-12-09
+    branch: main
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
