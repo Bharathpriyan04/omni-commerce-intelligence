@@ -148,6 +148,52 @@ export const OverviewPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* Cinematic hero — visual banner only; readouts reuse the summary data already loaded above. */}
+      <section
+        className="relative overflow-hidden border border-orange-500/30 bg-[#0c0906] px-5 py-9 text-[#f7ead9] shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] sm:px-8 sm:py-12"
+        style={{
+          backgroundImage:
+            "radial-gradient(900px 420px at 88% -20%, rgba(249,115,22,0.38), transparent 60%), radial-gradient(560px 320px at -8% 110%, rgba(251,191,36,0.14), transparent 55%), linear-gradient(rgba(247,234,217,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(247,234,217,0.05) 1px, transparent 1px)",
+          backgroundSize: "auto, auto, 44px 44px, 44px 44px",
+        }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.32em] text-orange-400">
+          <span>01 // Executive Overview</span>
+          <span className="text-stone-400">Olist Dataset — 2016 / 2018</span>
+        </div>
+        <h2 className="mt-5 text-5xl font-black uppercase leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
+          OMNI <span className="text-orange-500">//</span>
+          <br />
+          COMMERCE
+        </h2>
+        <p className="mt-4 max-w-xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-stone-300">
+          Intelligence — revenue, customers, delivery &amp; machine learning, read live from PostgreSQL.
+        </p>
+        <div className="mt-9 grid grid-cols-2 gap-px border border-white/10 bg-white/10 lg:grid-cols-4">
+          <div className="bg-[#0c0906]/90 px-4 py-3.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Revenue</p>
+            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+              {d ? formatBRL(d.total_revenue) : "—"}
+            </p>
+          </div>
+          <div className="bg-[#0c0906]/90 px-4 py-3.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Orders</p>
+            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+              {d ? formatNumber(d.total_orders) : "—"}
+            </p>
+          </div>
+          <div className="bg-[#0c0906]/90 px-4 py-3.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Customers</p>
+            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+              {d ? formatNumber(d.total_customers) : "—"}
+            </p>
+          </div>
+          <div className="bg-[#0c0906]/90 px-4 py-3.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Modules // Models</p>
+            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">13 // 03 ML</p>
+          </div>
+        </div>
+      </section>
       <div className="flex justify-end">
         <ExportMenu dataset="kpis" label="KPI summary" params={cleanFilterParams(filters)} />
       </div>

@@ -25,11 +25,11 @@ export const ChartCard: React.FC<ChartCardProps> = ({
   children,
 }) => {
   return (
-    <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm flex flex-col">
-      <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
+    <section className="relative flex flex-col overflow-hidden border border-slate-200/90 bg-white p-5 shadow-sm before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-orange-600 before:via-amber-400 before:to-transparent before:content-['']">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-          {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+          <h3 className="text-base font-black uppercase tracking-wide text-slate-900">{title}</h3>
+          {subtitle && <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-slate-500">{subtitle}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>

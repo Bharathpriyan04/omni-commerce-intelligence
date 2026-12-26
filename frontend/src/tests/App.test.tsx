@@ -226,8 +226,8 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText("96,478")).toBeInTheDocument();
-        expect(screen.getByText("93,358")).toBeInTheDocument();
+        expect(screen.getAllByText("96,478").length).toBeGreaterThan(0);
+        expect(screen.getAllByText("93,358").length).toBeGreaterThan(0);
         expect(screen.getByText("8.11%")).toBeInTheDocument();
       },
       { timeout: 10000 }
@@ -272,7 +272,7 @@ describe("OMNI-COMMERCE INTELLIGENCE Frontend", () => {
     fireEvent.click(screen.getByRole("button", { name: /retry/i }));
 
     await waitFor(() => {
-      expect(screen.getByText("96,478")).toBeInTheDocument();
+      expect(screen.getAllByText("96,478").length).toBeGreaterThan(0);
     });
   });
 
