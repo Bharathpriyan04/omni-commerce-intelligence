@@ -1,5 +1,6 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { CinematicIntro } from "./components/intro/CinematicIntro";
 import { AppLayout } from "./components/layout/AppLayout";
 import { ChartSkeleton, SkeletonBlock } from "./components/ui/StateNotice";
 import { AuthProvider } from "./context/AuthContext";
@@ -70,12 +71,37 @@ const PageFallback: React.FC = () => (
   </div>
 );
 
+const INTRO_SEEN_KEY = "omni.intro.seen";
+
+function shouldShowIntro(search: string): boolean {
+  // Replay on demand with ?intro=1; otherwise once per browser session.
+  if (new URLSearchParams(search).get("intro") === "1") return true;
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 const AppShell: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const meta = ROUTE_META[pathname] || { title: "OMNI-COMMERCE INTELLIGENCE", showFilters: false };
+  const [introDismissed, setIntroDismissed] = useState(false);
+  const showIntro = pathname === "/" && !introDismissed && shouldShowIntro(search);
+
+  const dismissIntro = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch {
+      /* storage unavailable; dismiss for this render only */
+    }
+    setIntroDismissed(true);
+  }, []);
 
   return (
-    <AppLayout pageTitle={meta.title} showFilters={meta.showFilters}>
+    <>
+      {showIntro && <CinematicIntro onEnter={dismissIntro} onSkip={dismissIntro} />}
+      <AppLayout pageTitle={meta.title} showFilters={meta.showFilters}>
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<OverviewPage />} />
@@ -93,8 +119,9 @@ const AppShell: React.FC = () => {
           <Route path="/about" element={<AboutProjectPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Suspense>
-    </AppLayout>
+        </Suspense>
+      </AppLayout>
+    </>
   );
 };
 
