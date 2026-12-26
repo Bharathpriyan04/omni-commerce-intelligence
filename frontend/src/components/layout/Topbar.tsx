@@ -72,7 +72,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-white/25">
               <Play className="h-3 w-3 fill-current" />
             </span>
-            3D Showcase
+            Watch Intro
             <Sparkles className="h-3.5 w-3.5 opacity-90" />
           </button>
 
