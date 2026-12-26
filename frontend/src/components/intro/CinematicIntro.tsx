@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   motion,
   useMotionValueEvent,
@@ -10,193 +16,213 @@ import {
   ArrowDown,
   ArrowRight,
   ChevronDown,
+  Loader2,
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import { FinaleLineup, PhotoPanel } from "./CinematicScene3D";
+import type { ShowcaseProduct } from "./CinematicScene3D";
 
 /**
- * CinematicIntro — white-glass 3D photo showcase shown before the
- * dashboard (once per session, replayable with ?intro=1 or the
- * dashboard "3D Showcase" button), modelled on the reference showcase:
+ * CinematicIntro — white-glass realistic 3D product showcase shown
+ * before the dashboard (once per session, replayable with ?intro=1 or
+ * the dashboard "3D Showcase" button), modelled on the reference
+ * showcase:
  *
- *   - a fixed pastel-mesh stage behind scrollable editorial layers
- *     (hero -> five chapters -> finale lineup),
- *   - realistic delivery-journey photographs in large glass frames,
- *     rotating in 3D as each chapter scrolls (see CinematicScene3D),
- *   - frosted white-glass chapter cards on alternating sides, floating
- *     callout pills, Explore Details toggles,
+ *   - a fixed WebGL stage (CinematicScene3D, lazy-loaded) behind
+ *     scrollable editorial layers: hero -> five product chapters ->
+ *     finale lineup,
+ *   - five realistic PBR product models (Khronos glTF Sample Assets)
+ *     that enter, rotate ~360 degrees as each chapter scrolls, exit,
+ *     and finally line up together — scroll-scrubbed, one after the
+ *     other, exactly like the reference,
+ *   - frosted white-glass chapter cards on alternating sides,
+ *     floating callout pills, Explore Details toggles,
  *   - frosted pill navigation (brand, chapter dots 01-05, skip),
- *   - thin scroll progress bar and a finale photo-card lineup with the
- *     Enter dashboard call to action.
+ *     thin scroll progress bar, loader until the hero model streams
+ *     in, and a finale card with the Enter dashboard call to action.
  *
- * Purely presentational: the dashboard renders underneath unchanged and
- * entering/skipping simply unmounts this overlay.
+ * Purely presentational: the dashboard renders underneath unchanged
+ * and entering/skipping simply unmounts this overlay. If WebGL is
+ * unavailable the glass editorial layers still render with copy and
+ * the Enter/Skip actions (no 2D photo scenes).
  */
 
-const UNSPLASH = "?q=80&w=1920&auto=format&fit=crop";
-const HERO_IMAGE = `https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d${UNSPLASH}`;
+const Scene3D = React.lazy(() => import("./CinematicScene3D"));
 
-interface IntroChapter {
-  id: string;
+const MODEL_BASE =
+  "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models";
+
+interface IntroChapter extends ShowcaseProduct {
   indexLabel: string;
   eyebrow: string;
   name: string;
-  lineOne: string;
-  lineTwo: string;
   tagline: string;
   description: string;
   highlights: string[];
   details: string[];
   styleDirection: string;
   callouts: { label: string; top: string; sideOffset: string }[];
-  /** Side the photo panel occupies; the card sits opposite. */
-  panelSide: "right" | "left";
   accent: string;
-  image: string;
-  alt: string;
 }
 
 const CHAPTERS: IntroChapter[] = [
   {
-    id: "goods",
+    id: "watch",
     indexLabel: "01",
-    eyebrow: "01 // THE GOODS",
-    name: "The Goods",
-    lineOne: "Every order",
-    lineTwo: "has a journey",
-    tagline: "It begins in the aisles.",
+    eyebrow: "01 / PRECISION",
+    name: "Chronograph Watch",
+    tagline: "Time, measured to the second.",
     description:
-      "Thousands of products wait on warehouse shelves for a name, a city and a doorstep. This is where every record in the dataset starts its story.",
+      "A precision chronograph is the perfect emblem for commerce intelligence: every order, dispatch and doorstep in the dataset is a timestamp waiting to be read.",
     highlights: [
-      "Marketplace catalogue at rest",
-      "Categories waiting to be chosen",
-      "Inventory as the first signal",
-      "Every shelf a future data point",
+      "Chronograph dial and sub-dials",
+      "Polished case and crown detail",
+      "Delivery windows, honestly timed",
+      "Every second a data point",
     ],
-    details: ["Shelf levels", "Parcel labels", "Category mix", "Stock depth"],
-    styleDirection: "Industrial, patient, full of potential.",
+    details: ["Watch face", "Sub-dials", "Case profile", "Strap and clasp"],
+    styleDirection: "Precise, mechanical, quietly luxurious.",
     callouts: [
-      { label: "Stacked inventory", top: "24%", sideOffset: "7%" },
-      { label: "Steel shelf beams", top: "50%", sideOffset: "3%" },
-      { label: "Labelled parcels", top: "72%", sideOffset: "9%" },
+      { label: "Chronograph dial", top: "26%", sideOffset: "9%" },
+      { label: "Polished case", top: "50%", sideOffset: "4%" },
+      { label: "Strap detail", top: "72%", sideOffset: "10%" },
     ],
-    panelSide: "right",
     accent: "#4F83F1",
-    image: `https://images.unsplash.com/photo-1553413077-190dd305871c${UNSPLASH}`,
-    alt: "Long warehouse aisle stacked with goods on tall shelves",
+    modelUrl: `${MODEL_BASE}/ChronographWatch/glTF-Binary/ChronographWatch.glb`,
+    targetHeight: 2.15,
+    targetWidth: 1.7,
+    baseRotationY: -0.35,
+    baseTiltX: 0.05,
+    chapterSide: "right",
+    lineupPosition: [-2.85, 0.05, -0.2],
+    lineupRotationY: -0.3,
+    lineupScale: 0.58,
   },
   {
-    id: "fulfilment",
+    id: "sneaker",
     indexLabel: "02",
-    eyebrow: "02 // FULFILMENT",
-    name: "Fulfilment",
-    lineOne: "Picked. Packed.",
-    lineTwo: "Dispatched.",
-    tagline: "The clock starts ticking.",
+    eyebrow: "02 / SIGNATURE",
+    name: "Signature Sneaker",
+    tagline: "Every step makes a statement.",
     description:
-      "Sellers confirm, boxes are sealed and labels are printed. From this moment, delivery time becomes a promise the data will judge.",
+      "Footwear is a marketplace favourite — and a forecasting challenge. Sizes, colours and seasons turn one product into hundreds of demand signals.",
     highlights: [
-      "Seller confirmation to dispatch",
-      "Pallets built for the road",
-      "Handling time under the microscope",
-      "The first delay can start here",
+      "Sculpted sole and upper",
+      "Material variants in one model",
+      "Size curves behind every sale",
+      "Seasonality you can forecast",
     ],
-    details: ["Forklift mast", "Pallet stack", "Sealed cartons", "Dispatch bay"],
-    styleDirection: "Urgent, mechanical, in motion.",
+    details: ["Toe box", "Upper profile", "Midsole", "Heel counter"],
+    styleDirection: "Urban, expressive, modern and versatile.",
     callouts: [
-      { label: "Overhead guard", top: "22%", sideOffset: "8%" },
-      { label: "Forks at the pallet", top: "56%", sideOffset: "3%" },
-      { label: "Stacked and sealed", top: "74%", sideOffset: "10%" },
+      { label: "Upper profile", top: "34%", sideOffset: "9%" },
+      { label: "Lacing detail", top: "52%", sideOffset: "4%" },
+      { label: "Shaped sole", top: "70%", sideOffset: "10%" },
     ],
-    panelSide: "left",
     accent: "#20BDD6",
-    image: `https://images.unsplash.com/photo-1616401784845-180882ba9ba8${UNSPLASH}`,
-    alt: "Forklift moving pallets inside a fulfilment warehouse",
+    modelUrl: `${MODEL_BASE}/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb`,
+    targetHeight: 1.45,
+    targetWidth: 2.7,
+    baseRotationY: 0.5,
+    baseTiltX: 0.04,
+    chapterSide: "left",
+    lineupPosition: [-1.45, -0.28, 0.35],
+    lineupRotationY: 0.45,
+    lineupScale: 0.62,
   },
   {
-    id: "last-mile",
+    id: "sunglasses",
     indexLabel: "03",
-    eyebrow: "03 // LAST MILE",
-    name: "Last Mile",
-    lineOne: "Thousands of orders",
-    lineTwo: "on the move",
-    tagline: "Every parcel carries a deadline.",
+    eyebrow: "03 / VISION",
+    name: "Designer Sunglasses",
+    tagline: "See the market clearly.",
     description:
-      "Vans loaded floor to ceiling roll out across the country. Freight cost, distance and timing now decide whether the journey ends in a five-star review.",
+      "Accessories live and die by taste. Clear vision — segmenting who buys, who returns and who drifts away — is what turns browsing into loyalty.",
     highlights: [
-      "Freight in transit",
-      "Delivery windows open",
-      "Distance priced into every order",
-      "Late arrivals leave a trace",
+      "Tinted lenses with real reflections",
+      "Sculpted frame and temples",
+      "Taste, segmented by behaviour",
+      "Churn risk seen early",
     ],
-    details: ["Cargo body", "Loaded shelves", "Rear doors", "Parcels stacked high"],
-    styleDirection: "Loaded, rolling, deadline-driven.",
+    details: ["Lenses", "Bridge", "Temple arms", "Frame finish"],
+    styleDirection: "Sharp, minimal, confident.",
     callouts: [
-      { label: "Cargo hold", top: "28%", sideOffset: "7%" },
-      { label: "Floor to ceiling", top: "54%", sideOffset: "3%" },
-      { label: "Rear-door parcels", top: "74%", sideOffset: "9%" },
+      { label: "Tinted lenses", top: "36%", sideOffset: "9%" },
+      { label: "Sculpted bridge", top: "52%", sideOffset: "4%" },
+      { label: "Temple arms", top: "68%", sideOffset: "10%" },
     ],
-    panelSide: "right",
     accent: "#9272E8",
-    image: `https://images.unsplash.com/photo-1580674285054-bed31e145f59${UNSPLASH}`,
-    alt: "Delivery van packed full of cardboard parcels",
+    modelUrl: `${MODEL_BASE}/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb`,
+    targetHeight: 1.15,
+    targetWidth: 2.8,
+    baseRotationY: -0.25,
+    baseTiltX: 0.14,
+    chapterSide: "right",
+    lineupPosition: [0, 0.18, 0.55],
+    lineupRotationY: -0.15,
+    lineupScale: 0.6,
   },
   {
-    id: "delivery",
+    id: "sofa",
     indexLabel: "04",
-    eyebrow: "04 // THE DELIVERY",
-    name: "The Delivery",
-    lineOne: "Across Brazil",
-    lineTwo: "to every door",
-    tagline: "Where trust is won or lost.",
+    eyebrow: "04 / LIVING",
+    name: "Velvet Sofa",
+    tagline: "Big-ticket, bigger signals.",
     description:
-      "Through dusk traffic and unfamiliar streets, the final stretch turns logistics into reputation — state by state, door by door.",
+      "Furniture orders are heavy, freight is expensive and reviews are unforgiving. One velvet sofa carries more logistics intelligence than a hundred small parcels.",
     highlights: [
-      "City routes at dusk",
-      "Regional demand patterns",
-      "Doorsteps in every state",
-      "Reviews written from this moment",
+      "Deep velvet upholstery",
+      "Freight cost in every cushion",
+      "High value, high expectations",
+      "Delivery quality under review",
     ],
-    details: ["Lit windows", "Wet asphalt", "Streetlights", "Tower silhouettes"],
-    styleDirection: "Nocturnal, dense, electric.",
+    details: ["Back cushions", "Armrest curve", "Velvet sheen", "Tapered legs"],
+    styleDirection: "Plush, elegant, statement-making.",
     callouts: [
-      { label: "Lit windows", top: "24%", sideOffset: "8%" },
-      { label: "Streetlight glow", top: "52%", sideOffset: "3%" },
-      { label: "Dusk traffic", top: "74%", sideOffset: "10%" },
+      { label: "Velvet sheen", top: "30%", sideOffset: "9%" },
+      { label: "Cushion depth", top: "52%", sideOffset: "4%" },
+      { label: "Tapered legs", top: "74%", sideOffset: "10%" },
     ],
-    panelSide: "left",
     accent: "#35B9A1",
-    image: `https://images.unsplash.com/photo-1519501025264-65ba15a82390${UNSPLASH}`,
-    alt: "City street at dusk with glowing lights and traffic",
+    modelUrl: `${MODEL_BASE}/GlamVelvetSofa/glTF-Binary/GlamVelvetSofa.glb`,
+    targetHeight: 1.55,
+    targetWidth: 3.1,
+    baseRotationY: 0.3,
+    chapterSide: "left",
+    lineupPosition: [1.55, -0.18, -0.35],
+    lineupRotationY: 0.25,
+    lineupScale: 0.55,
   },
   {
-    id: "intelligence",
+    id: "chair",
     indexLabel: "05",
-    eyebrow: "05 // THE INTELLIGENCE",
-    name: "The Intelligence",
-    lineOne: "Delivered.",
-    lineTwo: "Now decode it.",
-    tagline: "The journey becomes evidence.",
+    eyebrow: "05 / COMFORT",
+    name: "Sheen Accent Chair",
+    tagline: "Comfort, delivered.",
     description:
-      "The parcel changes hands at the door — and thirteen analytics modules with three machine-learning models are waiting to explain what just happened.",
+      "The journey ends in someone's home. Thirteen analytics modules and three machine-learning models are waiting to explain how every product got there.",
     highlights: [
+      "Sheen fabric with soft highlights",
+      "Sculpted back and seat",
       "Revenue and customer signals",
-      "Segmentation and forecasting",
-      "Inactivity risk, honestly scored",
       "Signal over noise",
     ],
-    details: ["The handoff", "Sealed parcel", "Customer at the door", "Proof of delivery"],
-    styleDirection: "Warm, final, quietly triumphant.",
+    details: ["Curved back", "Seat cushion", "Fabric sheen", "Wooden legs"],
+    styleDirection: "Warm, sculptural, inviting.",
     callouts: [
-      { label: "The handoff", top: "28%", sideOffset: "8%" },
-      { label: "Sealed parcel", top: "52%", sideOffset: "3%" },
-      { label: "Parcel delivered", top: "74%", sideOffset: "9%" },
+      { label: "Curved back", top: "26%", sideOffset: "9%" },
+      { label: "Sheen fabric", top: "50%", sideOffset: "4%" },
+      { label: "Wooden legs", top: "74%", sideOffset: "10%" },
     ],
-    panelSide: "right",
     accent: "#E35D8F",
-    image: `https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55${UNSPLASH}`,
-    alt: "Courier handing a delivered parcel to a customer at the door",
+    modelUrl: `${MODEL_BASE}/SheenChair/glTF-Binary/SheenChair.glb`,
+    targetHeight: 2.0,
+    targetWidth: 1.9,
+    baseRotationY: -0.4,
+    chapterSide: "right",
+    lineupPosition: [2.95, 0, -0.1],
+    lineupRotationY: -0.35,
+    lineupScale: 0.6,
   },
 ];
 
@@ -218,11 +244,60 @@ const GLASS_CARD =
 const GLASS_PILL =
   "pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/55 text-[#1F232C] shadow-[0_8px_24px_rgba(40,50,70,0.08)] backdrop-blur-xl transition hover:bg-white/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F83F1]";
 
+function detectWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (canvas.getContext("webgl2") || canvas.getContext("webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** Error boundary around the WebGL stage with a retry action. */
+class SceneErrorBoundary extends React.Component<
+  { children: React.ReactNode; onRetry: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="pointer-events-auto absolute bottom-24 left-1/2 z-30 -translate-x-1/2">
+          <div className={`${GLASS_CARD} flex items-center gap-3 px-5 py-3.5`}>
+            <p className="text-xs font-medium text-[#3F4756]">
+              The 3D stage could not load.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                this.setState({ failed: false });
+                this.props.onRetry();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1C2029] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2A303E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F83F1]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Retry 3D
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 /**
- * Scroll-linked reveal (opacity + rise) driven by the intro container's
- * scroll position — no IntersectionObserver, so it also renders safely
- * in non-browser environments.
+ * Scroll-linked reveal (opacity + rise) driven by the intro
+ * container's scroll position — no IntersectionObserver, so it also
+ * renders safely in non-browser environments.
  */
 const RevealOnScroll: React.FC<{
   containerRef: React.RefObject<HTMLElement | null>;
@@ -250,7 +325,7 @@ const RevealOnScroll: React.FC<{
 };
 
 /* ------------------------------------------------------------------ */
-/* Chapter section — photo panel + frosted glass card                  */
+/* Chapter section — frosted glass card opposite the 3D model          */
 /* ------------------------------------------------------------------ */
 
 const ChapterSection: React.FC<{
@@ -259,30 +334,48 @@ const ChapterSection: React.FC<{
   sectionRef: (el: HTMLElement | null) => void;
 }> = ({ chapter, containerRef, sectionRef }) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const panelRight = chapter.panelSide === "right";
+  const modelRight = chapter.chapterSide === "right";
 
   return (
     <section
       ref={sectionRef}
       id={`intro-chapter-${chapter.id}`}
       aria-label={chapter.name}
-      className="relative flex min-h-screen w-full items-center px-5 py-28 sm:px-10 lg:px-16"
+      className="relative flex min-h-screen w-full items-end px-5 pb-16 pt-28 sm:px-10 md:items-center md:pb-0 md:pt-0 lg:px-16"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className={panelRight ? "lg:order-2" : "lg:order-1"}>
-          <PhotoPanel
-            image={chapter.image}
-            alt={chapter.alt}
-            accent={chapter.accent}
-            side={chapter.panelSide}
-            callouts={chapter.callouts}
-            containerRef={containerRef}
-          />
-        </div>
+      {/* Floating glass callout pills near the model (desktop) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 hidden w-1/2 lg:block ${
+          modelRight ? "right-0" : "left-0"
+        }`}
+      >
+        {chapter.callouts.map((c) => (
+          <div
+            key={c.label}
+            style={{
+              top: c.top,
+              [modelRight ? "right" : "left"]: c.sideOffset,
+            }}
+            className="absolute flex items-center gap-2 rounded-full border border-white/80 bg-white/62 px-3 py-1.5 text-[11px] font-medium text-[#2A303E] shadow-[0_6px_18px_rgba(35,45,68,0.08)] backdrop-blur-md"
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: chapter.accent }}
+            />
+            {c.label}
+          </div>
+        ))}
+      </div>
 
+      <div
+        className={`mx-auto flex w-full max-w-6xl ${
+          modelRight ? "md:justify-start" : "md:justify-end"
+        }`}
+      >
         <RevealOnScroll
           containerRef={containerRef}
-          className={`${GLASS_CARD} p-6 sm:p-8 ${panelRight ? "lg:order-1" : "lg:order-2"}`}
+          className={`${GLASS_CARD} w-full max-w-[440px] p-6 sm:p-7`}
         >
           <div className="flex items-center gap-2.5">
             <span
@@ -294,32 +387,24 @@ const ChapterSection: React.FC<{
             </span>
           </div>
 
-          <h2 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-tight text-[#1C2029] sm:text-5xl">
-            {chapter.lineOne}
-            <span
-              className="block bg-clip-text text-transparent"
-              style={{
-                backgroundImage: `linear-gradient(92deg, ${chapter.accent}, #9272E8)`,
-              }}
-            >
-              {chapter.lineTwo}
-            </span>
+          <h2 className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-tight text-[#1C2029] lg:text-4xl">
+            {chapter.name}
           </h2>
 
           <p
-            className="mt-3 text-sm font-semibold"
+            className="mt-2 text-sm font-semibold"
             style={{ color: chapter.accent }}
           >
             {chapter.tagline}
           </p>
 
-          <p className="mt-3.5 text-[15px] leading-relaxed text-[#3F4756]">
+          <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#3F4756]">
             {chapter.description}
           </p>
 
           <div className="mt-5 space-y-1.5 border-t border-[#1C2029]/[0.07] pt-4">
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#64748B]">
-              Journey highlights
+              Product highlights
             </p>
             <ul className="space-y-1.5 text-sm text-[#303744]">
               {chapter.highlights.map((item) => (
@@ -359,7 +444,7 @@ const ChapterSection: React.FC<{
               <div className="mt-2.5 space-y-2.5 rounded-3xl border border-white/85 bg-white/70 p-3.5 text-xs text-[#3F4756]">
                 <div>
                   <span className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#64748B]">
-                    Visible in this scene
+                    Visible on the model
                   </span>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {chapter.details.map((d) => (
@@ -397,12 +482,17 @@ export const CinematicIntro: React.FC<{
 }> = ({ onEnter, onSkip }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const progressRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState(0);
+  const [webglOk, setWebglOk] = useState<boolean | null>(null);
+  const [heroReady, setHeroReady] = useState(false);
+  const [canvasKey, setCanvasKey] = useState(0);
   const reducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({ container: scrollRef });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
+    progressRef.current = p;
     let next = 0;
     if (p >= TIMELINE.finaleStart) {
       next = 6;
@@ -417,6 +507,19 @@ export const CinematicIntro: React.FC<{
     }
     setActiveChapter((prev) => (prev === next ? prev : next));
   });
+
+  // Detect WebGL after mount so non-browser environments never try to
+  // create a WebGL context.
+  useEffect(() => {
+    setWebglOk(detectWebGL());
+  }, []);
+
+  // Never let the loader linger if streaming is very slow.
+  useEffect(() => {
+    if (!webglOk || heroReady) return;
+    const timer = window.setTimeout(() => setHeroReady(true), 15000);
+    return () => window.clearTimeout(timer);
+  }, [webglOk, heroReady]);
 
   // Lock page scroll behind the overlay; Escape skips.
   useEffect(() => {
@@ -441,12 +544,16 @@ export const CinematicIntro: React.FC<{
         container.scrollTo({ top: 0, behavior });
         return;
       }
-      sectionRefs.current[idx - 1]?.scrollIntoView({ behavior, block: "start" });
+      sectionRefs.current[idx - 1]?.scrollIntoView({
+        behavior,
+        block: "start",
+      });
     },
     [reducedMotion]
   );
 
   const replay = useCallback(() => jumpTo(0), [jumpTo]);
+  const handleHeroReady = useCallback(() => setHeroReady(true), []);
 
   return (
     <div
@@ -455,13 +562,36 @@ export const CinematicIntro: React.FC<{
       aria-label="Project introduction"
       className="fixed inset-0 z-[100] bg-[#F3F4F7] text-[#1C2029]"
     >
-      {/* Fixed pastel-mesh stage behind the scroll layers */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Fixed pastel-mesh backdrop behind the WebGL stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div className="absolute -left-40 top-[-12%] h-[34rem] w-[34rem] rounded-full bg-[#9272E8]/25 blur-3xl" />
         <div className="absolute right-[-10%] top-[6%] h-[30rem] w-[30rem] rounded-full bg-[#4F83F1]/25 blur-3xl" />
         <div className="absolute bottom-[-18%] left-[32%] h-[28rem] w-[28rem] rounded-full bg-[#20BDD6]/20 blur-3xl" />
         <div className="absolute bottom-[8%] right-[14%] h-64 w-64 rounded-full bg-[#E35D8F]/15 blur-3xl" />
       </div>
+
+      {/* Fixed realistic 3D stage */}
+      {webglOk && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          <SceneErrorBoundary onRetry={() => setCanvasKey((k) => k + 1)}>
+            <Suspense fallback={null}>
+              <Scene3D
+                key={canvasKey}
+                products={CHAPTERS}
+                progressRef={progressRef}
+                reducedMotion={Boolean(reducedMotion)}
+                onHeroReady={handleHeroReady}
+              />
+            </Suspense>
+          </SceneErrorBoundary>
+        </div>
+      )}
 
       {/* Scroll progress bar */}
       <motion.div
@@ -535,28 +665,47 @@ export const CinematicIntro: React.FC<{
           Scene {String(Math.min(activeChapter, 5)).padStart(2, "0")} / 05
         </span>
         <span className="h-1 w-1 rounded-full bg-[#4F83F1]" />
-        <span>Goods → Doorstep → Data</span>
+        <span>Products → Intelligence</span>
       </div>
+
+      {/* Non-blocking loader until the hero model streams in */}
+      {webglOk && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-5 left-1/2 z-40 -translate-x-1/2 transition-opacity duration-700 ${
+            heroReady ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <div className="flex items-center gap-2.5 rounded-full border border-white/80 bg-white/62 px-4 py-2 text-[11px] font-semibold text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.08)] backdrop-blur-xl">
+            <Loader2
+              className={`h-3.5 w-3.5 text-[#4F83F1] ${
+                reducedMotion ? "" : "animate-spin"
+              }`}
+            />
+            Loading realistic 3D models
+          </div>
+        </div>
+      )}
 
       {/* Scrollable editorial layers */}
       <div
         ref={scrollRef}
         className="absolute inset-0 z-10 overflow-y-auto overflow-x-hidden"
       >
-        {/* Hero */}
+        {/* Hero — the chronograph floats on the right of the stage */}
         <section
           aria-label="Introduction"
-          className="relative flex min-h-screen w-full items-center px-5 py-28 sm:px-10 lg:px-16"
+          className="relative flex min-h-screen w-full items-end px-5 pb-16 pt-28 sm:px-10 md:items-center md:pb-0 md:pt-0 lg:px-16"
         >
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="mx-auto w-full max-w-6xl">
             <motion.div
               initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 0.8, 0.3, 1] }}
-              className={`${GLASS_CARD} p-6 sm:p-9`}
+              className={`${GLASS_CARD} max-w-[480px] p-6 sm:p-9`}
             >
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-[#5C6472]">
-                The Journey
+                The Collection
               </span>
               <h1 className="mt-4 text-5xl font-extrabold leading-[1.0] tracking-tight text-[#1C2029] sm:text-6xl">
                 Crafted to
@@ -565,9 +714,17 @@ export const CinematicIntro: React.FC<{
                 </span>
               </h1>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#4B5563]">
-                Follow one order from warehouse shelf to doorstep — then step
-                into the intelligence platform that decodes every mile of it.
+                Five real products, rendered in realistic 3D — scroll and
+                watch each one turn, then step into the intelligence behind
+                every order they represent.
               </p>
+              {webglOk === false && (
+                <p className="mt-4 rounded-2xl border border-white/85 bg-white/70 px-4 py-3 text-xs leading-relaxed text-[#3F4756]">
+                  3D is unavailable in this browser, so the models cannot
+                  render — you can still skip ahead or enter the dashboard
+                  from the finale below.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => jumpTo(1)}
@@ -576,25 +733,20 @@ export const CinematicIntro: React.FC<{
                 Scroll to explore
                 <motion.span
                   animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 >
                   <ArrowDown className="h-4 w-4 text-[#4F83F1]" />
                 </motion.span>
               </button>
             </motion.div>
-
-            <PhotoPanel
-              image={HERO_IMAGE}
-              alt="Warehouse fulfilment floor stacked with parcels ready to ship"
-              accent="#4F83F1"
-              side="right"
-              eager
-              containerRef={scrollRef}
-            />
           </div>
         </section>
 
-        {/* Five photographic chapters */}
+        {/* Five realistic 3D product chapters */}
         {CHAPTERS.map((chapter, i) => (
           <ChapterSection
             key={chapter.id}
@@ -606,42 +758,32 @@ export const CinematicIntro: React.FC<{
           />
         ))}
 
-        {/* Finale — all five scenes lined up in 3D */}
+        {/* Finale — all five products line up on the stage */}
         <section
           ref={(el) => {
             sectionRefs.current[5] = el;
           }}
           id="intro-finale"
-          aria-label="Complete journey"
-          className="relative flex min-h-[115vh] w-full flex-col items-center justify-center px-5 py-28 sm:px-10"
+          aria-label="Complete collection"
+          className="relative flex min-h-[115vh] w-full flex-col items-center justify-end px-5 pb-16 pt-28 sm:px-10 sm:pb-20"
         >
-          <FinaleLineup
-            progress={scrollYProgress}
-            cards={CHAPTERS.map((c) => ({
-              image: c.image,
-              alt: c.alt,
-              name: c.name,
-              accent: c.accent,
-            }))}
-          />
-
           <RevealOnScroll
             containerRef={scrollRef}
-            className={`${GLASS_CARD} mt-14 w-full max-w-3xl px-6 py-8 text-center sm:px-10 sm:py-10`}
+            className={`${GLASS_CARD} w-full max-w-3xl px-6 py-8 text-center sm:px-10 sm:py-10`}
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5C6472]">
-              The Complete Journey
+              The Complete Collection
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#1C2029] sm:text-4xl">
-              Five scenes.{" "}
+              Five products.{" "}
               <span className="bg-gradient-to-r from-[#4F83F1] to-[#9272E8] bg-clip-text text-transparent">
-                One journey.
+                One experience.
               </span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-[15.5px]">
-              Thirteen analytics modules and three machine-learning models are
-              waiting behind this door — revenue, customers, delivery and
-              risk, decoded live.
+              Explore the collection, then discover the intelligence behind
+              the business — thirteen analytics modules and three
+              machine-learning models, decoded live.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
@@ -679,6 +821,9 @@ export const CinematicIntro: React.FC<{
             </div>
             <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A93A5]">
               Press Esc to skip
+            </p>
+            <p className="mt-2 text-[10.5px] text-[#8A93A5]">
+              Realistic 3D models: Khronos glTF Sample Assets
             </p>
           </RevealOnScroll>
         </section>
