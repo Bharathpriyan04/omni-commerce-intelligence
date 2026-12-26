@@ -28,10 +28,10 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   loading = false,
 }) => {
   return (
-    <div className="group relative overflow-hidden border border-slate-200/90 bg-white p-5 shadow-sm transition-shadow before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-orange-600 before:via-amber-400 before:to-transparent before:content-[''] hover:shadow-md">
+    <div className="glass group relative overflow-hidden rounded-3xl p-5 transition-shadow before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-[#4F83F1] before:via-[#9272E8] before:to-[#20BDD6] before:content-[''] hover:shadow-[0_22px_56px_rgba(40,52,78,0.16)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-500">{title}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C6472] dark:text-slate-400">{title}</p>
           {loading ? (
             <div className="mt-2.5 space-y-2">
               <SkeletonBlock className="h-7 w-28" />
@@ -39,14 +39,14 @@ export const KpiCard: React.FC<KpiCardProps> = ({
             </div>
           ) : (
             <>
-              <p className="mt-2.5 truncate text-3xl font-black uppercase leading-none tracking-tight text-slate-900" title={value}>
+              <p className="mt-2.5 truncate text-3xl font-extrabold leading-none tracking-tight text-[#1C2029] dark:text-white" title={value}>
                 {value}
               </p>
-              {subtitle && <p className="mt-2 truncate font-mono text-[11px] uppercase tracking-wider text-slate-500">{subtitle}</p>}
+              {subtitle && <p className="mt-2 truncate text-[11px] tracking-wide text-[#5C6472] dark:text-slate-400">{subtitle}</p>}
             </>
           )}
         </div>
-        <div className={`flex h-10 w-10 shrink-0 items-center justify-center border ${ACCENT_CLASSES[accentColor]}`}>
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border backdrop-blur ${ACCENT_CLASSES[accentColor]}`}>
           {icon}
         </div>
       </div>

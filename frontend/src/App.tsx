@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CinematicIntro } from "./components/intro/CinematicIntro";
 import { AppLayout } from "./components/layout/AppLayout";
@@ -87,9 +87,20 @@ const AppShell: React.FC = () => {
   const { pathname, search } = useLocation();
   const meta = ROUTE_META[pathname] || { title: "OMNI-COMMERCE INTELLIGENCE", showFilters: false };
   const [introDismissed, setIntroDismissed] = useState(false);
-  const showIntro = pathname === "/" && !introDismissed && shouldShowIntro(search);
+  const [introForced, setIntroForced] = useState(false);
+  const showIntro =
+    introForced || (pathname === "/" && !introDismissed && shouldShowIntro(search));
+
+  // The dashboard "3D Showcase" button reopens the cinematic intro overlay
+  // on the current page, without navigating away from it.
+  useEffect(() => {
+    const reopen = () => setIntroForced(true);
+    window.addEventListener("omni:show-intro", reopen);
+    return () => window.removeEventListener("omni:show-intro", reopen);
+  }, []);
 
   const dismissIntro = useCallback(() => {
+    setIntroForced(false);
     try {
       window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {

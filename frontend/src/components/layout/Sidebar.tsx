@@ -57,7 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
 }) => {
   const renderNavLinks = (isCollapsed: boolean) => (
-    <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-4" aria-label="Main Navigation">
+    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Main Navigation">
       {NAV_ITEMS.map((item, idx) => (
         <NavLink
           key={item.to}
@@ -66,15 +66,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={onCloseMobile}
           title={isCollapsed ? item.label : undefined}
           className={({ isActive }) =>
-            `group flex items-center gap-3 border-l-2 px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors ${
+            `group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-semibold transition-colors ${
               isActive
-                ? "border-orange-500 bg-orange-500/15 text-orange-300 shadow-[inset_0_0_24px_rgba(249,115,22,0.12)]"
-                : "border-transparent text-stone-400 hover:bg-white/5 hover:text-[#f7ead9]"
+                ? "bg-gradient-to-r from-[#4F83F1]/18 to-[#9272E8]/18 text-[#1C2029] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.75),0_10px_28px_rgba(79,131,241,0.16)] dark:text-white"
+                : "text-[#5C6472] hover:bg-white/60 hover:text-[#1C2029] dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
             } ${isCollapsed ? "justify-center px-2" : ""}`
           }
         >
           {!isCollapsed && (
-            <span className="font-mono text-[10px] font-medium tracking-widest text-orange-500/80">
+            <span className="font-mono text-[10px] font-semibold tracking-widest text-[#4F83F1]">
               {String(idx + 1).padStart(2, "0")}
             </span>
           )}
@@ -89,19 +89,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {/* Desktop persistent sidebar */}
       <aside
-        className={`hidden shrink-0 flex-col border-r border-orange-500/20 bg-[#0d0a07] text-[#f7ead9] transition-all duration-200 lg:flex ${
+        className={`glass sticky top-0 hidden h-screen shrink-0 flex-col text-[#1C2029] transition-all duration-200 dark:text-slate-100 lg:flex ${
           collapsed ? "w-16" : "w-72"
         }`}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-5">
+        <div className="flex items-center justify-between gap-2 border-b border-[#1C2029]/[0.07] px-4 py-5 dark:border-white/10">
           <div className={`flex min-w-0 items-center gap-3 ${collapsed ? "w-full justify-center" : ""}`}>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-orange-600 text-white shadow-[0_0_28px_rgba(249,115,22,0.45)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4F83F1] to-[#9272E8] text-white shadow-[0_12px_30px_rgba(79,131,241,0.4)]">
               <Layers className="h-5 w-5" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <p className="truncate text-base font-black uppercase leading-none tracking-wide text-[#f7ead9]">OMNI-COMMERCE</p>
-                <p className="mt-1 truncate font-mono text-[10px] font-medium uppercase tracking-[0.34em] text-orange-400">INTELLIGENCE</p>
+                <p className="truncate text-base font-extrabold leading-none tracking-tight">OMNI-COMMERCE</p>
+                <p className="mt-1 truncate font-mono text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9272E8]">INTELLIGENCE</p>
               </div>
             )}
           </div>
@@ -110,7 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               type="button"
               onClick={onToggleCollapse}
               aria-label="Collapse sidebar"
-              className="border border-white/10 p-1 text-stone-400 hover:border-orange-500/50 hover:text-orange-300"
+              className="rounded-full border border-white/70 bg-white/55 p-1 text-[#5C6472] shadow-sm backdrop-blur hover:text-[#4F83F1] dark:border-white/15 dark:bg-white/10 dark:text-slate-300"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -122,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onToggleCollapse}
             aria-label="Expand sidebar"
-            className="mx-auto mt-2 border border-white/10 p-1.5 text-stone-400 hover:border-orange-500/50 hover:text-orange-300"
+            className="mx-auto mt-2 rounded-full border border-white/70 bg-white/55 p-1.5 text-[#5C6472] shadow-sm backdrop-blur hover:text-[#4F83F1] dark:border-white/15 dark:bg-white/10 dark:text-slate-300"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -131,12 +131,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {renderNavLinks(collapsed)}
 
         {!collapsed && (
-          <div className="border-t border-white/10 px-4 py-4 font-mono text-[11px] uppercase tracking-wider text-stone-400">
-            <div className="flex items-center gap-1.5 font-medium text-stone-200">
-              <Activity className="h-3.5 w-3.5 text-orange-400" />
+          <div className="border-t border-[#1C2029]/[0.07] px-4 py-4 text-[11px] tracking-wide text-[#5C6472] dark:border-white/10 dark:text-slate-400">
+            <div className="flex items-center gap-1.5 font-semibold text-[#1C2029] dark:text-slate-100">
+              <Activity className="h-3.5 w-3.5 text-[#35B9A1]" />
               Olist PostgreSQL + ML
             </div>
-            <p className="mt-1 text-[10px] tracking-[0.18em] text-stone-500">AI-Powered Business Analytics</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#8A93A5]">AI-Powered Business Analytics</p>
           </div>
         )}
       </aside>
@@ -144,23 +144,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Mobile slide-over drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={onCloseMobile} aria-hidden="true" />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-orange-500/25 bg-[#0d0a07] text-[#f7ead9] shadow-[0_0_60px_rgba(249,115,22,0.18)]">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-5">
+          <div className="fixed inset-0 bg-[#1C2029]/35 backdrop-blur-sm" onClick={onCloseMobile} aria-hidden="true" />
+          <aside className="glass-strong relative z-10 flex w-72 max-w-[85vw] flex-col rounded-r-[28px] text-[#1C2029] dark:text-slate-100">
+            <div className="flex items-center justify-between border-b border-[#1C2029]/[0.07] px-4 py-5 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center bg-orange-600 text-white shadow-[0_0_24px_rgba(249,115,22,0.45)]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4F83F1] to-[#9272E8] text-white shadow-[0_12px_30px_rgba(79,131,241,0.4)]">
                   <Layers className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-black uppercase leading-none tracking-wide">OMNI-COMMERCE</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.34em] text-orange-400">INTELLIGENCE</p>
+                  <p className="text-sm font-extrabold leading-none tracking-tight">OMNI-COMMERCE</p>
+                  <p className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9272E8]">INTELLIGENCE</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close navigation menu"
-                className="border border-white/10 p-1 text-stone-300 hover:border-orange-500/50 hover:text-orange-300"
+                className="rounded-full border border-white/70 bg-white/55 p-1 text-[#5C6472] shadow-sm backdrop-blur hover:text-[#4F83F1] dark:border-white/15 dark:bg-white/10 dark:text-slate-300"
               >
                 <X className="h-5 w-5" />
               </button>

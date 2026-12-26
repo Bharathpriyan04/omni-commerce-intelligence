@@ -25,11 +25,11 @@ export const ChartCard: React.FC<ChartCardProps> = ({
   children,
 }) => {
   return (
-    <section className="relative flex flex-col overflow-hidden border border-slate-200/90 bg-white p-5 shadow-sm before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-orange-600 before:via-amber-400 before:to-transparent before:content-['']">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+    <section className="glass relative flex flex-col overflow-hidden rounded-3xl p-5 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-gradient-to-r before:from-[#4F83F1] before:via-[#9272E8] before:to-[#20BDD6] before:content-['']">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-[#1C2029]/[0.06] pb-3 dark:border-white/10">
         <div>
-          <h3 className="text-base font-black uppercase tracking-wide text-slate-900">{title}</h3>
-          {subtitle && <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-slate-500">{subtitle}</p>}
+          <h3 className="text-base font-bold tracking-tight text-[#1C2029] dark:text-white">{title}</h3>
+          {subtitle && <p className="mt-1 text-[11px] tracking-wide text-[#5C6472] dark:text-slate-400">{subtitle}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>

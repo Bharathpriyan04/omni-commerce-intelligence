@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Bell, CheckCircle2, LogOut, Menu, Moon, RotateCcw, ServerCrash, Sun } from "lucide-react";
+import { Bell, CheckCircle2, LogOut, Menu, Moon, Play, RotateCcw, ServerCrash, Sparkles, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../hooks/useTheme";
@@ -40,35 +40,48 @@ export const Topbar: React.FC<TopbarProps> = ({
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-orange-500/25 bg-white/95 backdrop-blur-md">
+    <header className="glass-strong sticky top-3 z-30 mx-3 mt-3 rounded-[28px] sm:mx-5">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="border border-slate-200 p-2 text-slate-600 hover:border-orange-500/60 hover:text-orange-600 lg:hidden"
+            className="rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 p-2 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
           <div>
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.32em] text-orange-600">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9272E8]">
               OMNI // COMMERCE INTELLIGENCE
             </p>
-            <h1 className="mt-1 text-2xl font-black uppercase leading-none tracking-tight text-slate-900 sm:text-3xl">{pageTitle}</h1>
-            <p className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+            <h1 className="mt-1 text-2xl font-extrabold leading-none tracking-tight text-[#1C2029] dark:text-white sm:text-3xl">{pageTitle}</h1>
+            <p className="mt-1.5 text-[11px] tracking-wide text-[#5C6472] dark:text-slate-400">
               AI-Powered E-Commerce Business Analytics Platform
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2.5">
+          {/* Reopen the cinematic 3D showcase overlay */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("omni:show-intro"))}
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F83F1] to-[#9272E8] px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(79,131,241,0.65)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-10px_rgba(146,114,232,0.7)] active:scale-[0.98]"
+          >
+            <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-white/25">
+              <Play className="h-3 w-3 fill-current" />
+            </span>
+            3D Showcase
+            <Sparkles className="h-3.5 w-3.5 opacity-90" />
+          </button>
+
           {/* Backend health indicator */}
           <div
-            className={`hidden items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider sm:inline-flex ${
+            className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-wide backdrop-blur sm:inline-flex ${
               health?.status === "healthy"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border-amber-200 bg-amber-50 text-amber-700"
+                ? "border-white/70 bg-[#35B9A1]/15 text-[#1D8A72]"
+                : "border-white/70 bg-[#9272E8]/15 text-[#6D4FC4]"
             }`}
           >
             {health?.status === "healthy" ? (
@@ -83,7 +96,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             type="button"
             onClick={toggle}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="border border-slate-200 bg-white p-2 text-slate-600 hover:border-orange-500/60 hover:text-orange-600" 
+            className="rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 p-2" 
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -92,14 +105,14 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 hover:border-orange-500/60 hover:text-orange-600" 
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 px-3 py-1.5 text-[11px] font-semibold tracking-wide" 
             >
               <LogOut className="h-3.5 w-3.5" /> Admin sign out
             </button>
           ) : (
             <Link
               to="/data"
-              className="hidden border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 hover:border-orange-500/60 hover:text-orange-600 sm:inline-flex" 
+              className="hidden rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 px-3 py-1.5 text-[11px] font-semibold tracking-wide sm:inline-flex" 
             >
               Admin sign in
             </Link>
@@ -111,20 +124,20 @@ export const Topbar: React.FC<TopbarProps> = ({
               type="button"
               onClick={() => setNotifOpen((v) => !v)}
               aria-label="System notifications"
-              className="relative border border-slate-200 bg-white p-2 text-slate-600 hover:border-orange-500/60 hover:text-orange-600" 
+              className="relative rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 p-2" 
             >
               <Bell className="h-4 w-4" />
               {slowNotices.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center bg-orange-600 font-mono text-[10px] font-bold text-white shadow-[0_0_12px_rgba(249,115,22,0.7)]">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-[#4F83F1] to-[#9272E8] text-[10px] font-bold text-white shadow-[0_6px_16px_rgba(79,131,241,0.45)]">
                   {slowNotices.length}
                 </span>
               )}
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 z-40 mt-2 w-80 border border-orange-500/30 bg-white p-3 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)]">
-                <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-800">API Telemetry & Notices</span>
+              <div className="glass-strong absolute right-0 z-40 mt-2 w-80 rounded-3xl p-4">
+                <div className="mb-2 flex items-center justify-between border-b border-[#1C2029]/[0.06] pb-2 dark:border-white/10">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C2029] dark:text-white">API Telemetry & Notices</span>
                   {slowNotices.length > 0 && (
                     <button
                       type="button"
@@ -136,13 +149,13 @@ export const Topbar: React.FC<TopbarProps> = ({
                   )}
                 </div>
                 {slowNotices.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-2">
+                  <p className="py-2 text-xs text-[#5C6472] dark:text-slate-400">
                     No slow endpoint alerts. Cached responses active across routes.
                   </p>
                 ) : (
                   <ul className="space-y-2 max-h-56 overflow-y-auto">
                     {slowNotices.map((n, idx) => (
-                      <li key={idx} className="rounded-lg bg-amber-50 px-2.5 py-2 text-xs text-amber-900">
+                      <li key={idx} className="rounded-2xl bg-[#9272E8]/12 px-3 py-2 text-xs text-[#3F4756] dark:text-slate-200">
                         <p className="font-semibold">Slow query detected ({(n.durationMs / 1000).toFixed(1)}s)</p>
                         <p className="text-[11px] opacity-80 truncate">{n.endpoint}</p>
                       </li>
@@ -157,9 +170,9 @@ export const Topbar: React.FC<TopbarProps> = ({
 
       {/* Global filter bar */}
       {showFilters && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-slate-100 bg-slate-50/80 px-4 py-3 text-xs sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#1C2029]/[0.06] px-4 py-3 text-xs dark:border-white/10 sm:px-6">
           <div className="flex items-center gap-1.5">
-            <label htmlFor="filter-start-date" className="font-medium text-slate-600">
+            <label htmlFor="filter-start-date" className="font-medium text-[#5C6472] dark:text-slate-400">
               From
             </label>
             <input
@@ -169,12 +182,12 @@ export const Topbar: React.FC<TopbarProps> = ({
               min="2016-09-01"
               max="2018-10-31"
               onChange={(e) => setFilters((prev) => ({ ...prev, start_date: e.target.value }))}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="rounded-full border border-white/70 bg-white/60 px-3 py-1.5 text-xs text-[#3F4756] shadow-sm backdrop-blur focus:border-[#4F83F1] focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
             />
           </div>
 
           <div className="flex items-center gap-1.5">
-            <label htmlFor="filter-end-date" className="font-medium text-slate-600">
+            <label htmlFor="filter-end-date" className="font-medium text-[#5C6472] dark:text-slate-400">
               To
             </label>
             <input
@@ -184,19 +197,19 @@ export const Topbar: React.FC<TopbarProps> = ({
               min="2016-09-01"
               max="2018-10-31"
               onChange={(e) => setFilters((prev) => ({ ...prev, end_date: e.target.value }))}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="rounded-full border border-white/70 bg-white/60 px-3 py-1.5 text-xs text-[#3F4756] shadow-sm backdrop-blur focus:border-[#4F83F1] focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
             />
           </div>
 
           <div className="flex items-center gap-1.5">
-            <label htmlFor="filter-state" className="font-medium text-slate-600">
+            <label htmlFor="filter-state" className="font-medium text-[#5C6472] dark:text-slate-400">
               State
             </label>
             <select
               id="filter-state"
               value={filters.state || ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, state: e.target.value }))}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="rounded-full border border-white/70 bg-white/60 px-3 py-1.5 text-xs text-[#3F4756] shadow-sm backdrop-blur focus:border-[#4F83F1] focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
             >
               <option value="">All States</option>
               {availableStates.map((st) => (
@@ -208,14 +221,14 @@ export const Topbar: React.FC<TopbarProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <label htmlFor="filter-category" className="font-medium text-slate-600">
+            <label htmlFor="filter-category" className="font-medium text-[#5C6472] dark:text-slate-400">
               Category
             </label>
             <select
               id="filter-category"
               value={filters.category || ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value }))}
-              className="max-w-[200px] rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="max-w-[200px] rounded-full border border-white/70 bg-white/60 px-3 py-1.5 text-xs text-[#3F4756] shadow-sm backdrop-blur focus:border-[#4F83F1] focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
             >
               <option value="">All Categories</option>
               {availableCategories.map((cat) => (
@@ -227,14 +240,14 @@ export const Topbar: React.FC<TopbarProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <label htmlFor="filter-status" className="font-medium text-slate-600">
+            <label htmlFor="filter-status" className="font-medium text-[#5C6472] dark:text-slate-400">
               Status
             </label>
             <select
               id="filter-status"
               value={filters.order_status || ""}
               onChange={(e) => setFilters((prev) => ({ ...prev, order_status: e.target.value as OrderStatus | "" }))}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="rounded-full border border-white/70 bg-white/60 px-3 py-1.5 text-xs text-[#3F4756] shadow-sm backdrop-blur focus:border-[#4F83F1] focus:outline-none dark:border-white/15 dark:bg-white/10 dark:text-slate-200"
             >
               <option value="">Delivered (Default)</option>
               <option value="delivered">delivered</option>
@@ -252,7 +265,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1 border border-orange-500/50 bg-white px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-orange-700 hover:bg-orange-500 hover:text-white" 
+              className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/55 text-[#3F4756] shadow-[0_8px_24px_rgba(40,50,70,0.07)] backdrop-blur-xl hover:bg-white/85 hover:text-[#3565D6] dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 px-3 py-1.5 text-[11px] font-semibold tracking-wide" 
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

@@ -150,47 +150,46 @@ export const OverviewPage: React.FC = () => {
     <div className="space-y-6">
       {/* Cinematic hero — visual banner only; readouts reuse the summary data already loaded above. */}
       <section
-        className="relative overflow-hidden border border-orange-500/30 bg-[#0c0906] px-5 py-9 text-[#f7ead9] shadow-[0_30px_80px_-30px_rgba(249,115,22,0.35)] sm:px-8 sm:py-12"
+        className="glass relative overflow-hidden rounded-[32px] px-5 py-9 text-[#1C2029] dark:text-white sm:px-8 sm:py-12"
         style={{
           backgroundImage:
-            "radial-gradient(900px 420px at 88% -20%, rgba(249,115,22,0.38), transparent 60%), radial-gradient(560px 320px at -8% 110%, rgba(251,191,36,0.14), transparent 55%), linear-gradient(rgba(247,234,217,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(247,234,217,0.05) 1px, transparent 1px)",
-          backgroundSize: "auto, auto, 44px 44px, 44px 44px",
+            "radial-gradient(900px 420px at 88% -20%, rgba(79,131,241,0.28), transparent 60%), radial-gradient(560px 320px at -8% 110%, rgba(146,114,232,0.24), transparent 55%), radial-gradient(520px 300px at 55% 120%, rgba(32,189,214,0.2), transparent 60%)",
         }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.32em] text-orange-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-[#3565D6] dark:text-[#8FB2FF]">
           <span>01 // Executive Overview</span>
-          <span className="text-stone-400">Olist Dataset — 2016 / 2018</span>
+          <span className="text-[#5C6472] dark:text-slate-400">Olist Dataset — 2016 / 2018</span>
         </div>
-        <h2 className="mt-5 text-5xl font-black uppercase leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
-          OMNI <span className="text-orange-500">//</span>
+        <h2 className="mt-5 text-5xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+          OMNI <span className="bg-gradient-to-r from-[#4F83F1] to-[#9272E8] bg-clip-text text-transparent">//</span>
           <br />
           COMMERCE
         </h2>
-        <p className="mt-4 max-w-xl font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-stone-300">
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4B5563] dark:text-slate-300">
           Intelligence — revenue, customers, delivery &amp; machine learning, read live from PostgreSQL.
         </p>
-        <div className="mt-9 grid grid-cols-2 gap-px border border-white/10 bg-white/10 lg:grid-cols-4">
-          <div className="bg-[#0c0906]/90 px-4 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Revenue</p>
-            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+        <div className="mt-9 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="rounded-3xl border border-white/75 bg-white/55 px-4 py-3.5 shadow-[0_14px_36px_rgba(35,45,68,0.08)] backdrop-blur-xl dark:border-white/15 dark:bg-white/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9272E8]">Revenue</p>
+            <p className="mt-1.5 truncate text-xl font-extrabold tracking-tight sm:text-2xl">
               {d ? formatBRL(d.total_revenue) : "—"}
             </p>
           </div>
-          <div className="bg-[#0c0906]/90 px-4 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Orders</p>
-            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+          <div className="rounded-3xl border border-white/75 bg-white/55 px-4 py-3.5 shadow-[0_14px_36px_rgba(35,45,68,0.08)] backdrop-blur-xl dark:border-white/15 dark:bg-white/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9272E8]">Orders</p>
+            <p className="mt-1.5 truncate text-xl font-extrabold tracking-tight sm:text-2xl">
               {d ? formatNumber(d.total_orders) : "—"}
             </p>
           </div>
-          <div className="bg-[#0c0906]/90 px-4 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Customers</p>
-            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">
+          <div className="rounded-3xl border border-white/75 bg-white/55 px-4 py-3.5 shadow-[0_14px_36px_rgba(35,45,68,0.08)] backdrop-blur-xl dark:border-white/15 dark:bg-white/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9272E8]">Customers</p>
+            <p className="mt-1.5 truncate text-xl font-extrabold tracking-tight sm:text-2xl">
               {d ? formatNumber(d.total_customers) : "—"}
             </p>
           </div>
-          <div className="bg-[#0c0906]/90 px-4 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-orange-400">Modules // Models</p>
-            <p className="mt-1.5 truncate text-xl font-black uppercase tracking-tight sm:text-2xl">13 // 03 ML</p>
+          <div className="rounded-3xl border border-white/75 bg-white/55 px-4 py-3.5 shadow-[0_14px_36px_rgba(35,45,68,0.08)] backdrop-blur-xl dark:border-white/15 dark:bg-white/10">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9272E8]">Modules // Models</p>
+            <p className="mt-1.5 truncate text-xl font-extrabold tracking-tight sm:text-2xl">13 // 03 ML</p>
           </div>
         </div>
       </section>
