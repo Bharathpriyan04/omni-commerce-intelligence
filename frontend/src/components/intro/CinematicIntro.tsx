@@ -89,7 +89,7 @@ export const CinematicIntro: React.FC<{
       last = now;
       const target = targetTimeRef.current;
       const displayed = displayedTimeRef.current;
-      const next = displayed + (target - displayed) * Math.min(1, dt * 10);
+      const next = displayed + (target - displayed) * Math.min(1, dt * 4.5);
       displayedTimeRef.current = next;
       try {
         if (!video.paused) video.pause();
@@ -152,7 +152,7 @@ export const CinematicIntro: React.FC<{
         onScroll={handleScroll}
         className="h-full overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]"
       >
-        <div className="relative h-[400vh]">
+        <div className="relative h-[1000vh]">
           {/* Sticky stage pinned while the track scrolls */}
           <div className="sticky top-0 h-screen overflow-hidden">
             {src && !loadError ? (
